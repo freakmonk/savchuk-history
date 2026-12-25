@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="paper" data-view="paged">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Савчуки. Ланка через три століття (1700–2025) — Електронна книга</title>
+  <style>
+    :root {
+      --bg: #efe8da;
+      --paper: #fffdf7;
+      --paper-edge: #e3d6c1;
+      --ink: #251d15;
+      --ink-muted: #65574a;
+      --accent: #8b4a1e;
+      --accent-soft: #f7ece1;
+      --accent-border: #dfb89b;
+      --slate: #245269;
+      --slate-soft: #eaf2f6;
+      --slate-border: #b6d0dd;
+      --shadow: 0 14px 40px rgba(37, 29, 21, 0.10);
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --base-size: 18px;
+    }
+
+    html[data-theme="sepia"] {
+      --bg: #e3d5bd;
+      --paper: #f4ead6;
+      --paper-edge: #cbb898;
+      --ink: #2e2115;
+      --ink-muted: #6b5643;
+      --accent: #7b3d14;
+      --accent-soft: #ebd9be;
+      --slate-soft: #e2e8e8;
+    }
+
+    html[data-theme="night"] {
+      --bg: #171412;
+      --paper: #211d19;
+      --paper-edge: #383029;
+      --ink: #e8dfd3;
+      --ink-muted: #a6998a;
+      --accent: #d98e57;
+      --accent-soft: #2c241d;
+      --accent-border: #59412e;
+      --slate: #7fb6d4;
+      --slate-soft: #1d272d;
+      --slate-border: #334854;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: var(--base-size);
+      line-height: 1.78;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    /* Reader Toolbar */
+    .reader-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--paper-edge);
+      font-family: var(--font-sans);
+    }
+
+    .reader-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bar-left, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .book-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      margin-right: 6px;
+    }
+
+    .ui-btn, .ui-link {
+      appearance: none;
+      border: 1px solid var(--paper-edge);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .ui-btn:hover, .ui-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ui-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--paper-edge);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .btn-group .ui-btn {
+      border: none;
+      border-right: 1px solid var(--paper-edge);
+      border-radius: 0;
+      padding: 6px 10px;
+    }
+    .btn-group .ui-btn:last-child { border-right: none; }
+
+    /* Layout shell with optional TOC drawer */
+    .book-shell {
+      max-width: 1120px;
+      margin: 28px auto 64px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .book-shell.toc-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 820px;
+    }
+
+    .toc-panel {
+      position: sticky;
+      top: 72px;
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: 14px;
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      font-family: var(--font-sans);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .book-shell.toc-collapsed .toc-panel {
+      display: none;
+    }
+
+    .toc-heading {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      padding: 0 8px 10px;
+      border-bottom: 1px solid var(--paper-edge);
+      margin-bottom: 8px;
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .toc-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .toc-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .toc-roman {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 24px;
+      color: var(--accent);
+      padding-top: 1px;
+    }
+
+    .toc-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      line-height: 1.3;
+    }
+    .toc-text strong {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toc-text small {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Book Pages Surface */
+    .book-main {
+      min-width: 0;
+    }
+
+    .book-page {
+      background: var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 58px) clamp(22px, 6vw, 68px);
+      margin-bottom: 28px;
+    }
+
+    /* Cover / Title Page */
+    .cover-page {
+      text-align: center;
+      padding-top: clamp(44px, 7vw, 76px);
+      padding-bottom: clamp(44px, 7vw, 76px);
+      position: relative;
+      background-image: radial-gradient(circle at 50% 0%, var(--accent-soft) 0%, transparent 65%);
+    }
+
+    .cover-frame {
+      border: 1px solid var(--paper-edge);
+      padding: clamp(26px, 4vw, 48px) clamp(18px, 4vw, 40px);
+      border-radius: 10px;
+    }
+
+    .cover-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      line-height: 1.08;
+      margin: 0 0 12px;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+    }
+
+    .cover-rule {
+      width: 90px;
+      height: 1px;
+      background: var(--accent-border);
+      margin: 0 auto 24px;
+    }
+
+    .cover-prologue {
+      max-width: 58ch;
+      margin: 0 auto 28px;
+      text-align: left;
+      font-size: 0.96em;
+      color: var(--ink-muted);
+    }
+
+    .cover-meta {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+
+    .start-btn {
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .start-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    /* Chapter Typography */
+    .chapter-head {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--paper-edge);
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .chapter-head h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .chapter-body {
+      max-width: 66ch;
+      margin: 0 auto;
+    }
+
+    .chapter-body p {
+      margin: 0 0 1.15em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .chapter-body p.dropcap::first-letter {
+      float: left;
+      font-size: 3.3em;
+      line-height: 0.85;
+      padding-right: 10px;
+      padding-top: 4px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .chapter-body ul {
+      margin: 0.6em 0 1.25em;
+      padding-left: 1.35em;
+    }
+
+    .chapter-body li {
+      margin-bottom: 0.55em;
+    }
+
+    .section-ornament {
+      text-align: center;
+      color: var(--accent-border);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      margin: 26px 0;
+      user-select: none;
+    }
+
+    /* Callouts & Quotes */
+    .callout {
+      margin: 1.5em 0;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 0.92em;
+      line-height: 1.65;
+      border-left: 4px solid var(--slate);
+      background: var(--slate-soft);
+    }
+
+    .callout.discrepancy-note {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .callout.summary-note {
+      border-left-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), var(--slate-soft));
+      border: 1px solid var(--accent-border);
+      border-left-width: 4px;
+    }
+
+    .callout-label {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .callout.discrepancy-note .callout-label,
+    .callout.summary-note .callout-label {
+      color: var(--accent);
+    }
+
+    .callout p {
+      margin: 0;
+      text-align: left !important;
+    }
+    .callout ul {
+      margin: 6px 0 0;
+      padding-left: 1.25em;
+    }
+
+    blockquote.testimony {
+      margin: 1.5em 0;
+      padding: 16px 22px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 0.95em;
+    }
+
+    .chapter-footnote {
+      margin-top: 1.8em;
+      padding-top: 14px;
+      border-top: 1px dashed var(--paper-edge);
+      font-size: 0.85em;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Portraits inside chapters */
+    .portrait-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 0 auto 28px;
+      max-width: 66ch;
+    }
+
+    .portrait-card {
+      margin: 0;
+      width: 210px;
+      background: var(--bg);
+      border: 1px solid var(--paper-edge);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .portrait-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .portrait-card img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+    }
+    .portrait-card figcaption {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 8px 4px 2px;
+    }
+
+    /* Archival Source Shelf */
+    .archival-shelf {
+      max-width: 66ch;
+      margin: 30px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--paper-edge);
+      font-family: var(--font-sans);
+    }
+    .archival-shelf-title {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .archival-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .arch-chip {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .arch-chip:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Paged mode visibility */
+    html[data-view="paged"] .book-page {
+      display: none;
+    }
+    html[data-view="paged"] .book-page.is-current {
+      display: block;
+    }
+
+    /* Book Chapter Turners */
+    .pager-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-sans);
+      margin-top: 14px;
+    }
+    html[data-view="scroll"] .pager-nav {
+      display: none;
+    }
+
+    .pager-btn {
+      appearance: none;
+      border: 1px solid var(--paper-edge);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pager-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .pager-status {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Colophon */
+    .colophon-page {
+      text-align: center;
+      font-size: 0.92em;
+      color: var(--ink-muted);
+    }
+    .colophon-page h3 {
+      color: var(--ink);
+      margin-top: 0;
+    }
+
+    /* Modal Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(18, 14, 10, 0.86);
+      display: none;
+      flex-direction: column;
+      font-family: var(--font-sans);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #1f1914;
+      color: #f4ece1;
+      border-bottom: 1px solid #3c3127;
+    }
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .modal-kind {
+      font-size: 12px;
+      color: #cbbba7;
+    }
+    .modal-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+      transition: transform 0.15s ease;
+    }
+
+    @media (max-width: 880px) {
+      .book-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toc-panel {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 11.5pt;
+      }
+      .reader-bar, .toc-panel, .pager-nav, .progress-track, .archival-shelf, .start-btn {
+        display: none !important;
+      }
+      .book-shell {
+        display: block !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .book-page, .book-chapter {
+        display: block !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .book-page {
+        page-break-after: always;
+      }
+      .colophon-page {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="reader-bar">
+    <div class="reader-bar-inner">
+      <div class="bar-left">
+        <span class="book-brand">Савчуки (1700–2025)</span>
+        <button type="button" class="ui-btn" id="toggleTocBtn" title="Показати або сховати зміст">☰ Зміст</button>
+        <a href="tree.html" class="ui-link" title="Перейти до родинного дерева та хроніки">🌳 Родинне дерево</a>
+      </div>
+      <div class="bar-right">
+        <div class="btn-group" role="group" aria-label="Режим читання">
+          <button type="button" class="ui-btn active" data-view-btn="paged">По розділах</button>
+          <button type="button" class="ui-btn" data-view-btn="scroll">Уся книга</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Розмір шрифту">
+          <button type="button" class="ui-btn" id="fontDownBtn" title="Зменшити шрифт">A−</button>
+          <button type="button" class="ui-btn" id="fontUpBtn" title="Збільшити шрифт">A+</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Оформлення сторінки">
+          <button type="button" class="ui-btn active" data-theme-btn="paper">Папір</button>
+          <button type="button" class="ui-btn" data-theme-btn="sepia">Сепія</button>
+          <button type="button" class="ui-btn" data-theme-btn="night">Ніч</button>
+        </div>
+        <button type="button" class="ui-btn" id="printBtn" title="Друк або збереження у PDF">🖨 PDF / Друк</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="book-shell" id="bookShell">
+    <aside class="toc-panel" aria-label="Зміст книги">
+      <div class="toc-heading">Зміст книги</div>
+      <button type="button" class="toc-item active" data-target="cover">
+        <span class="toc-roman">✦</span>
+        <span class="toc-text"><strong>Титул і пролог</strong><small>Ланка через три століття</small></span>
+      </button>
+      <button type="button" class="toc-item" data-target="chapter-1"><span class="toc-roman">I</span><span class="toc-text"><strong>«Ісай та Иснови»</strong><small>1700–1749</small></span></button><button type="button" class="toc-item" data-target="chapter-2"><span class="toc-roman">II</span><span class="toc-text"><strong>«Покоління: Григорій, Агафія, Марія»</strong><small>1750–1816</small></span></button><button type="button" class="toc-item" data-target="chapter-3"><span class="toc-roman">III</span><span class="toc-text"><strong>«Час ревізій»</strong><small>1816–1834</small></span></button><button type="button" class="toc-item" data-target="chapter-4"><span class="toc-roman">IV</span><span class="toc-text"><strong>«Костянтин: селянин-власник»</strong><small>1834–1865</small></span></button><button type="button" class="toc-item" data-target="chapter-5"><span class="toc-roman">V</span><span class="toc-text"><strong>«Дометій, Анна та їхні сини»</strong><small>1865–1913</small></span></button><button type="button" class="toc-item" data-target="chapter-6"><span class="toc-roman">VI</span><span class="toc-text"><strong>«Війна і кордон»</strong><small>1913–1921</small></span></button><button type="button" class="toc-item" data-target="chapter-7"><span class="toc-roman">VII</span><span class="toc-text"><strong>«Данило»</strong><small>1921–1937</small></span></button><button type="button" class="toc-item" data-target="chapter-8"><span class="toc-roman">VIII</span><span class="toc-text"><strong>«Війна»</strong><small>1938–1951</small></span></button><button type="button" class="toc-item" data-target="chapter-9"><span class="toc-roman">IX</span><span class="toc-text"><strong>«Місто і роки»</strong><small>1951–1988</small></span></button><button type="button" class="toc-item" data-target="chapter-10"><span class="toc-roman">X</span><span class="toc-text"><strong>«Сучасність»</strong><small>1991–2025</small></span></button>
+      <button type="button" class="toc-item" data-target="colophon">
+        <span class="toc-roman">❦</span>
+        <span class="toc-text"><strong>Післямова та джерела</strong><small>Архів і свідчення</small></span>
+      </button>
+    </aside>
+
+    <main class="book-main">
+      <!-- Cover / Title Page -->
+      <section class="book-page cover-page is-current" id="cover" data-page-index="0">
+        <div class="cover-frame">
+          <div class="cover-eyebrow">Художньо-документальна оповідь</div>
+          <h1 class="cover-title">САВЧУКИ</h1>
+          <p class="cover-subtitle">Ланка через три століття (1700–2025)</p>
+          <div class="cover-rule"></div>
+          <div class="cover-prologue">
+            <p>
+              Три століття, три великі війни, два перелами кордонів — від найстаршого відомого предка Ісая на Волині за часів Речі Посполитої до нащадків, які живуть уже в XXI столітті. У центрі цієї родинної історії — село Кикова та Звягель (Новоград-Волинський).
+            </p>
+            <p>
+              Оповідь спирається виключно на збережені ревізькі казки, церковні метрики, сповідні відомості, архівні документи й усні родинні свідчення. Усе підтверджене документами подано точно, розбіжності джерел не замовчуються, а там, де папери мовчать про побут чи мотиви кроків, припущення чітко відділені від фактів.
+            </p>
+          </div>
+          <div class="cover-meta">10 розділів &bull; Кикова &bull; Звягель (Новоград-Волинський) &bull; Херсон &bull; США &bull; Польща</div>
+          <button type="button" class="start-btn" id="startReadingBtn">Читати з Розділу I →</button>
+        </div>
+      </section>
+
+      <!-- Chapters 1..10 wrapped in book-page cards -->
+      <section class="book-page book-chapter-wrap" id="wrap-1"><article class="book-chapter" id="chapter-1" data-chapter="1">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ I &bull; 1700–1749</div>
+    <h2>«Ісай та Иснови»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap">Він жив на Волині за часів Речі Посполитої, коли межі краю тримали королівські й магнатські застави, а землю панських маєтків обробляли залежні селяни. Його власне ім'я не збереглося в жодному з відомих реєстрів — воно дійшло до нас лише відлунням у по батькові його синів, записаних у документах як <strong>Иснови</strong> (похідне від імені <strong>Ісай</strong> або архівного <strong>Исай</strong>). За сільським звичаєм дід став частиною родової пам'яті ще раніше, ніж з'явилися перші церковні й державні книги: людина зникала з часу, але її ім'я лишалося в мові нащадків.</p>
+<p>Розрахунковий рік народження Ісая — <strong>близько 1732 року або раніше</strong>. Це не прямий запис у метриці чи ревізії, а пізніше генеалогічне обчислення: за вісімнадцять років до народження його старшого відомого сина <strong>Григорія</strong> (1750). Інших свідчень про життя Ісая документи не зберегли — ні дати вінчання, ні точного місця двору, ні року смерті.</p>
+<p>Ісай мав двох відомих за джерелами синів: <strong>Григорія</strong> (1750–1818) і <strong>Мартина</strong>. За ревізькою казкою 1816 року Мартинові було 55 років, тобто він народився орієнтовно <strong>1761 року</strong>; за ревізією 1834 року зазначено, що він помер у <strong>1819 році</strong>. З Григорія та Мартина починається вже зафіксована в паперах історія роду, про яку йтиметься в наступному розділі. А тут ми зупиняємося біля витоків — біля Ісая, чиє ім'я вціліло лише в імені по батькові його дітей.</p>
+<div class="section-ornament" aria-hidden="true">◆ &nbsp; ◆ &nbsp; ◆</div>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>У 1700–1721 роках Річ Посполита була втягнута у Велику Північну війну. Головні битви цієї кампанії точилися переважно поза Волинню — у Прибалтиці, Польщі, Саксонії та на теренах Гетьманщини, — проте волинські землі не залишалися осторонь воєнних тягарів: через край проходили війська, накладалися постої, контрибуції та обов'язок давати підводи для війська. Водночас у середині XVIII століття Волинь і далі залишалася частиною Речі Посполитої, розділеної між великими магнатськими латифундіями. Джерела: Вікіпедія, «Північна війна (1700—1721)»; «Історія Польщі» (history.org.ua).</p></aside>
+<div class="section-ornament" aria-hidden="true">◆ &nbsp; ◆ &nbsp; ◆</div>
+<p><strong>Побут того часу.</strong> На волинському селі XVIII століття весь світ людини тримався на дворі й землі: хата з товстими мазаними стінами, піч, комора, городина й нива за трипільною системою. Діти змалку входили в незмінне коло праці — весняна оранка, сінокіс, жнива, молотьба, заготівля дров і гужові відробітки на пана — обов'язок возити панські вантажі власним возом (підводна повинність).</p>
+<p>На відміну від пізнішої імперської доби, у першій половині XVIII століття на Правобережжі ще не існувало ані російських ревізьких казок, ані примусової рекрутчини (запровадженої в Російській імперії Петром I у 1705 році): усе це прийшло на Волинь лише наприкінці століття, після поділів Речі Посполитої. Оскільки жодних родинних описів першої половини XVIII століття не збереглося, ми можемо лише припускати, що побут Ісая мало чим відрізнявся від життя сусідніх волинських хліборобів.</p>
+<p>У підсумку хроніка фіксує головне: <strong>Ісай (Исай)</strong> — корінь родоводу. Його вік («1732 рік або раніше») є умовним розрахунком, а не записом у документі, але саме від нього через по батькові синів — <strong>Иснови</strong> — тягнеться нитка наступних поколінь.</p>
+  </div>
+  
+</article></section><section class="book-page book-chapter-wrap" id="wrap-2"><article class="book-chapter" id="chapter-2" data-chapter="2">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ II &bull; 1750–1816</div>
+    <h2>«Покоління: Григорій, Агафія, Марія»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap"><strong>Григорій Існов (Савчук)</strong> — старший відомий син Ісая — народився близько <strong>1750 року</strong>. Це найдавніша дата народження в родинній хроніці: її виведено з ревізької казки 1816 року, де Григорієві записано <strong>66 років</strong>. Як і в усіх ревізіях тієї доби, вік записували зі слів, тож похибка в межах одного-п'яти років є звичною. Поруч із ним у тій самій казці зазначено його дружину — <strong>Агафію</strong>, якій на 1816 рік було <strong>60 років</strong> (тобто народилася вона близько <strong>1756 року</strong>). Вони прожили разом довге подружнє життя, поділивши і важку працю на землі, і злам державних кордонів.</p>
+<p>Їхня донька <strong>Марія</strong> народилася орієнтовно <strong>1780 року</strong>. Через пів століття, <strong>25 січня 1830 року</strong>, метрична книга зафіксувала її смерть у віці <strong>50 років</strong>; у записі вона названа вдовою та дочкою <strong>Григорія Иснова</strong>. Завдяки цьому метричному свідченню Марію з достатньою певністю ототожнюють із донькою Григорія Савчука та сестрою Юрія. Оскільки серед мешканців батьківського двору в ревізії 1816 року її немає, імовірно, на той час вона вже вийшла заміж і жила окремим господарством.</p>
+<p>Син <strong>Юрій (Георгій)</strong> народився близько <strong>1790 року</strong>: у ревізії 1816 року йому вказано <strong>26 років</strong>. Вікові дані цієї сім'ї в 1816 році — Григорій 66, Агафія 60, Юрій 26 — дивовижно точно узгоджуються з роками народження 1750, 1756 і 1790.</p>
+<p>Молодший син Ісая — <strong>Мартин</strong> — народився близько <strong>1761 року</strong> (за ревізькою казкою 1816 року йому було <strong>55 років</strong>, і записаний він в одній сім'ї зі старшим братом). У гілці Мартина та сама ревізія називає двох дітей: сина <strong>Пилипа</strong> — <strong>16 років</strong> (близько <strong>1800 року</strong> народження) та доньку <strong>Агафію</strong> — <strong>10 років</strong> (близько <strong>1806 року</strong>).</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка (рекрут з 13 років)</div><p>Біля імені Пилипа зазначено, що він став рекрутом із 13 років — із <strong>1813 року</strong>. У Російській імперії (1705–1874) <strong>рекрутом</strong> називали чоловіка з податного стану (селянина чи міщанина), відданого на примусову військову службу за рекрутською повинністю. Станом на 1813 рік термін служби становив <strong>25 років</strong> (з 1793 року, замість колишньої довічної), а зарахований селянин переставав бути кріпаком і переходив у військовий стан. Хоча звичайний призовний вік становив 17–35 років, 13-річні підлітки могли потрапляти до рекрутських списків через <strong>залік за громаду або поміщика</strong> (віддачу неповнолітніх чи «зайвих» хлопців за рекрутськими квитанціями в рахунок майбутніх наборів, щоб зберегти дорослих працівників у господарстві), через зарахування <strong>військовими кантоністами</strong> у 12–15 років (музикантами, писарями, майстровими), або ж через похибку в ревізьких казках. Джерело: Вікіпедія, «Рекрутська повинність».</p></aside>
+<p>Так розгалужується родина Ісая на два коліна: у Григорія з Агафією — Марія та Юрій; у Мартина — Пилип і молодша Агафія. Обидві гілки живуть поруч, у межах однієї волинської округи, яка на їхніх очах змінила підданство.</p>
+<div class="section-ornament" aria-hidden="true">◆ &nbsp; ◆ &nbsp; ◆</div>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>До <strong>1795 року</strong> Звягель і навколишня Волинь належали Речі Посполитій. У <strong>1772 році</strong> відбувся перший поділ польсько-литовської держави, у <strong>1793-му</strong> — другий, після яких Звягель ще лишався в її складі. Лише після <strong>третього поділу 1795 року</strong> край перейшов під владу Російської імперії: Звягель перейменували на <strong>Новоград-Волинський</strong>, зробивши його центром новоутвореної Волинської губернії (у 1795–1804 роках, згодом губернський центр перенесли до Житомира). Отже, молодість і зрілість Григорія, Агафії та Мартина минули ще в Речі Посполитій, тоді як дитинство Юрія, його шлюб на початку 1810-х років та дитинство Мартинових дітей Пилипа й Агафії припали вже на часи Російської імперії, із її кріпосними ревізіями та рекрутськими наборами. Джерело: Вікіпедія, «Звягель».</p></aside>
+<p><strong>Побут і вплив на родину.</strong> Після 1795 року селянський побут не зазнав полегшення: до звичної праці на землі й панщини додалися казенні переписи — ревізькі казки — та важкий рекрутський тягар, що в роки наполеонівських воєн (зокрема 1812–1814 років) виривав із сіл молодих хлопців. Прямих свідчень про те, як воєнні події початку XIX століття зачепили Григорія чи Юрія, у документах немає; однак доля 13-річного Пилипа, відданого в рекрути 1813 року, засвідчує, що війна й державні повинності торкнулися родини безпосередньо — принаймні на папері ревізійних списків.</p>
+<div class="section-ornament" aria-hidden="true">◆ &nbsp; ◆ &nbsp; ◆</div>
+<p>Цей період родинної історії обривається сумною, але вже точно датованою сторінкою: <strong>11 листопада 1816 року</strong> метрична книга зафіксувала смерть <strong>Агафії</strong>, дружини Григорія. Сам Григорій у ревізькій казці 1816 року ще значився живим — але попереду вже насувалися тяжкі втрати наступних років.</p>
+  </div>
+  <div class="archival-shelf"><div class="archival-shelf-title">Першоджерела до розділу</div><div class="archival-chips"><button type="button" class="arch-chip" data-doc="doc_1"><span class="arch-icon" aria-hidden="true">📜</span><span>Ревізія 1816 р. (1-ша сім&#x27;я)</span></button><button type="button" class="arch-chip" data-doc="doc_2"><span class="arch-icon" aria-hidden="true">📜</span><span>Смерть Агафії (11.11.1816)</span></button></div></div>
+</article></section><section class="book-page book-chapter-wrap" id="wrap-3"><article class="book-chapter" id="chapter-3" data-chapter="3">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ III &bull; 1816–1834</div>
+    <h2>«Час ревізій»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap">Ревізька казка <strong>1816 року</strong> застала двір Григорія Існова ще численним і живим. Голові родини <strong>Григорію</strong> в ній записано <strong>66 років</strong> (близько 1750 року народження), поруч — його дружина <strong>Агафія, 60 років</strong> (~1756). У тій самій першій сім'ї записаний і молодший брат Григорія <strong>Мартин — 55 років</strong> (~1761), а також його діти: <strong>Пилип (16 років)</strong> та <strong>Агафія (10 років)</strong>. Тут же мешкав і син Григорія <strong>Юрій</strong> віком <strong>26 років</strong> (~1790) зі своєю молодою дружиною <strong>Мариною (Марією Кирилівною)</strong>, якій було <strong>22 роки</strong> (~1794), та двома малими синами: дворічним <strong>Фокімом</strong> (~1814) і однорічним <strong>Костем (Костянтином)</strong> (~1815).</p>
+<p>Того ж року родину спіткала перша документально зафіксована втрата: <strong>11 листопада 1816 року</strong> метрична книга записала смерть старшої <strong>Агафії</strong>. А невдовзі настали роки, які в хроніці родини оповиті тривожною тишею. За ревізькою казкою <strong>1834 року</strong>, малий <strong>Фокім</strong> і старий <strong>Григорій Існов</strong> померли в <strong>1818 році</strong>, а <strong>Мартин Існов</strong> — у <strong>1819 році</strong>. Окремих метричних записів про ці три смерті не збереглося — вони відомі лише з ревізійної помітки 1834 року. Хроніка залишає два можливі пояснення: або ці роки були внесені до ревізії приблизно, заднім числом, або ж родину у 1818–1819 роках спіткало спільне лихо — пошесть чи неврожай. Без додаткових джерел обидві версії лишаються відкритими.</p>
+<p>Тим часом <strong>Марія</strong>, старша донька Григорія (~1780), не потрапила до двору в ревізії 1816 року — найімовірніше, вона вже тоді мала власну сім'ю. Її життєвий шлях підсумовує метричний запис від <strong>25 січня 1830 року</strong>: вона померла <strong>вдовою</strong> у віці <strong>50 років</strong>, і священник записав її як дочку <strong>Григорія Иснова</strong> (по батькові від Ісая), що підтверджує її належність до тієї самої родини.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка (рекрутчина і Пилип)</div><p>У ревізії 1816 року 16-річний син Мартина <strong>Пилип</strong> уже числився рекрутом із 1813 року (з 13 років). У Російській імперії того часу служба тривала 25 років, і після зарахування до війська селянин юридично виходив із кріпацького стану. Підлітки віком 12–15 років могли потрапляти до списків через громадський або поміщицький залік у рахунок майбутніх наборів, через зарахування в кантоністи або через помилку в записі віку. Джерело: Вікіпедія, «Рекрутська повинність».</p></aside>
+<p>Минає вісімнадцять років. <strong>Ревізька казка 1834 року</strong> показує <strong>Юрія</strong> живим, у віці <strong>43 років</strong> (що узгоджується з народженням близько 1790 року). Серед його дітей у цьому документі перелічені <strong>Фокім</strong>, <strong>Кость</strong>, <strong>Улиана</strong> (10 років), <strong>Марія</strong> (6 років) та <strong>Пелагея</strong> (2 роки). Оскільки та сама ревізія прямо зазначає, що Фокім помер у 1818 році, його поява в переліку пояснюється правилом обліку вибулих душ між ревізіями, а не тим, нібито він був живий на 1834 рік. Варто також зауважити, що в селі <strong>Кикова</strong> ревізія 1834 року зафіксувала <strong>дві сім'ї Савчуків</strong>: перша — наша родина, а друга — однофамільці, родинні зв'язки з якими документами не підтверджені, хоча спорідненість і є імовірною.</p>
+<p>Значно детальнішу картину народжень і ранніх смертей у родині Юрія Григоровича дають сільські <strong>метричні книги</strong>:</p>
+<ul>
+<li><strong>Кость (Костянтин)</strong> — орієнтовно <strong>1815 року</strong> народження (метричного запису про хрещення немає, оскільки книга сільської церкви за 1815 рік не збереглася, але він стабільно фігурує в ревізіях 1816, 1834 та 1858 років);
+</li>
+<li><strong>Юліана (Уляна)</strong> — народилася <strong>16 березня 1819 року</strong>;
+</li>
+<li><strong>Параскева</strong> — народилася <strong>19 жовтня 1822 року</strong>, померла <strong>4 березня 1827 року</strong>;
+</li>
+<li><strong>Феодосія</strong> — народилася <strong>24 травня 1825 року</strong>;
+</li>
+<li><strong>Марія</strong> — народилася <strong>14 червня 1828 року</strong> (у ревізії 1834 року їй 6 років);
+</li>
+<li><strong>Матрона</strong> — померла <strong>14 листопада 1830 року</strong> (дата народження не встановлена);
+</li>
+<li><strong>Пелагея</strong> — народилася <strong>3 травня 1831 року</strong>.
+</li>
+</ul>
+<aside class="callout discrepancy-note"><div class="callout-label">Розбіжності в джерелах</div><ul>
+<li><strong>Юліана (Улиана):</strong> за метричною книгою народилася 16 березня 1819 року, а в ревізії 1834 року записана як десятирічна (~1824 р.н.) — розбіжність становить близько 5 років.</li>
+<li><strong>Пелагея:</strong> за метрикою народилася 3 травня 1831 року, а в ревізії 1834 року вказана дворічною (~1832 р.н.) — різниця в 1 рік.</li>
+<li><strong>Феодосія (1825):</strong> відсутня в переліку ревізії 1834 року, хоча запису про її смерть поки не знайдено; імовірно, вона померла в дитинстві до проведення ревізії.</li>
+<li><strong>Матрона:</strong> її смерть зафіксована 14 листопада 1830 року, тому до ревізії 1834 року вона вже не увійшла.</li>
+</ul></aside>
+<aside class="callout history-note"><div class="callout-label">Історична довідка (ревізії та кріпосне селянство)</div><p>Ревізії — подушні переписи податного населення Російської імперії, запроваджені Петром I у 1718 році; загалом із 1719 по 1858 рік відбулося десять ревізій (у XIX столітті — в 1811, 1816, 1834, 1850 та 1857–1858 роках). Відомості до ревізьких казок часто записували зі слів селян чи поміщицьких управителів, через що похибка у віці в 1–5 років була звичайним явищем. До 1861 року селянство Волині залишалося кріпосним. Джерело: Вікіпедія, «Ревізії».</p></aside>
+<p><strong>Побут того часу.</strong> Між 1816 і 1834 роками Юріїв двір пережив і народження сімох відомих нам дітей, і гіркоту поховань — немовлят, батька, дядька, старшої сестри. У ті часи церковні метрики були єдиним писемним свідченням людського шляху, але навіть вони іноді губилися в пожежах чи роках — як зникла книга за 1815 рік, залишивши народження Костянтина без точної дати.</p>
+<p><strong>Утрати цього періоду:</strong> Агафія (11.11.1816, метрика), Фокім (1818, ревізія), Григорій (1818, ревізія), Мартин (1819, ревізія), Параскева (04.03.1827, метрика), Марія, дочка Григорія (25.01.1830, метрика, вдова 50 років), Матрона (14.11.1830, метрика). Далі черга поколінь переходить до Костянтина — того, хто застане скасування кріпацтва і увійде в документи вже як «селянин-власник».</p>
+  </div>
+  <div class="archival-shelf"><div class="archival-shelf-title">Першоджерела до розділу</div><div class="archival-chips"><button type="button" class="arch-chip" data-doc="doc_3"><span class="arch-icon" aria-hidden="true">📜</span><span>Запис про смерть Фокіма (1818)</span></button><button type="button" class="arch-chip" data-doc="doc_4"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Юліани (16.03.1819)</span></button><button type="button" class="arch-chip" data-doc="doc_5"><span class="arch-icon" aria-hidden="true">📜</span><span>Смерть Марії, дочки Григорія (25.01.1830)</span></button><button type="button" class="arch-chip" data-doc="doc_6"><span class="arch-icon" aria-hidden="true">📜</span><span>Ревізійна казка 1834 р. (1-ша сім&#x27;я)</span></button><button type="button" class="arch-chip" data-doc="doc_7"><span class="arch-icon" aria-hidden="true">📜</span><span>Ревізійна казка 1834 р. (2-га сім&#x27;я)</span></button></div></div>
+</article></section><section class="book-page book-chapter-wrap" id="wrap-4"><article class="book-chapter" id="chapter-4" data-chapter="4">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ IV &bull; 1834–1865</div>
+    <h2>«Костянтин: селянин-власник»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap"><strong>Костянтин (Кость, Костя) Григорович Савчук</strong> — син Юрія (Георгія) та Марини (Марії Кирилівни) — народився близько <strong>1815 року</strong>. Точніший день його появи на світ невідомий, бо метрична книга сільської церкви за 1815 рік не збереглася. У ревізії 1816 року він записаний однорічною дитиною, а згодом фігурує в ревізійних казках 1834 і 1858 років.</p>
+<p>У тридцяті й сорокові роки XIX століття Костянтин уже мав власну сім'ю з першою дружиною <strong>Олександрою Демидівною (в архівних записах — Александра Демидова)</strong>. Метричні книги цього часу зберегли три дати народження їхніх синів: <strong>Іоанна</strong> — <strong>23 вересня 1837 року</strong> (у ревізії 1858 року його вже немає; невідомо, чи він жив окремо, чи помер у дитинстві), <strong>Трохима</strong> — <strong>14 квітня 1841 року</strong> та <strong>Дометія</strong> — <strong>6 серпня 1843 року</strong>.</p>
+<p>Цілісний зріз великого спільного двору дає <strong>ревізія 1858 року</strong>, де Костянтин мешкав разом із постарілим батьком, дружиною та дітьми. За документом у господарстві значилися:</p>
+<ul>
+<li><strong>Юрій Григорович Савчук</strong> — <strong>64 роки</strong> (насправді він був трохи старшим: за метричним записом помер <strong>6 квітня 1867 року</strong> у віці <strong>78 років</strong>, удівцем, від «старечого виснаження»);
+</li>
+<li>його син <strong>Костянтин</strong> — <strong>42 роки</strong>;
+</li>
+<li>дружина Костянтина <strong>Олександра Демидівна</strong> — <strong>39 років</strong> (~1819 р.н.);
+</li>
+<li>їхні діти: <strong>Трохим</strong> — <strong>17 років</strong> (що відповідає народженню 1841 року), <strong>Діометій (Дометій)</strong> — <strong>15 років</strong> (народжений 6 серпня 1843 року), <strong>Васса</strong> — <strong>6 років</strong> (~1852), <strong>Федір</strong> — <strong>3 роки</strong> (орієнтовно 1855 р.н.) та немовля <strong>Стефан</strong> — <strong>3 місяці</strong>.
+</li>
+</ul>
+<p>У тій самій ревізії зафіксовані й дві дитячі смерті між переписами: <strong>Стефан</strong>, що помер у віці <strong>2 років</strong> у <strong>1850 році</strong>, та <strong>Максим</strong>, який помер у віці <strong>3 місяців</strong> у <strong>1851 році</strong>. Двоє Стефанів у списку, імовірно, є різними синами з однаковим ім'ям: за давнім звичаєм ім'ям померлої дитини нерідко нарікали наступного народженого хлопчика.</p>
+<p>Невдовзі після скасування кріпацтва родину спіткала тяжка втрата: <strong>30 березня 1861 року</strong> померла перша дружина Костянтина — <strong>Олександра Демидівна</strong> (джерело: ДАЖО, ф. 1, оп. 75, спр. 111, с. 905). Через три з половиною роки, <strong>23 вересня 1864 року</strong>, Костянтин одружився вдруге — з <strong>Тетяною Єрмолаївною Бакаловою (Татьяною Ермолаєвою Бакаловою)</strong>. Особливу увагу в цьому шлюбному записі привертає новий соціальний статус Костянтина: його названо <strong>«крестьянин-собственник»</strong> (селянин-власник).</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>Маніфест <strong>19 лютого 1861 року</strong> скасував кріпосне право, надавши селянам особисту свободу, однак земля залишалася власністю поміщика, а колишні кріпаки переходили в розряд тимчасовозобов'язаних і мусили нести повинності аж до укладення викупної угоди, після чого викупні платежі тривали десятиліттями. На Правобережжі — у Волинській, Київській та Подільській губерніях — після подій 1863 року уряд видав указ про <strong>обов'язковий викуп</strong> наділів для колишніх поміщицьких селян (із вересня 1863 року). Джерело: родинна хроніка; П. А. Зайончковський, «Проведение в жизнь крестьянской реформы 1861 г.».</p></aside>
+<p>Тому означення «крестьянин-собственник» у записі від <strong>23 вересня 1864 року</strong> дає підстави вважати, що Костянтина на той час уже обліковували як селянина-власника — і, <strong>імовірно</strong> (це припущення, не пряме свідчення документа), він уже вступив у викупні відносини або оформлював право власності на землю під своєю садибою.</p>
+<p>У другому шлюбі, <strong>21 червня 1865 року</strong>, у Костянтина та Тетяни народився син <strong>Юліан</strong>. На цьому завершується епоха ревізій і кріпацтва — попереду вже пореформений час, коли головним джерелом для історії родини стають сповідні відомості й шлюбні метрики синів та онуків.</p>
+<div class="section-ornament" aria-hidden="true">◆ &nbsp; ◆ &nbsp; ◆</div>
+<aside class="chapter-footnote">Зафіксовані смерті цього періоду: Стефан (1850, 2 роки, ревізія 1858), Максим (1851, 3 місяці, ревізія 1858), Олександра Демидівна (30.03.1861, ДАЖО 1/75/111, с. 905).</aside>
+  </div>
+  <div class="archival-shelf"><div class="archival-shelf-title">Першоджерела до розділу</div><div class="archival-chips"><button type="button" class="arch-chip" data-doc="doc_8"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Дометія (06.08.1843)</span></button><button type="button" class="arch-chip" data-doc="doc_9"><span class="arch-icon" aria-hidden="true">📜</span><span>Ревізія 1858 р. (двір Юрія та Костянтина)</span></button><button type="button" class="arch-chip" data-doc="doc_10"><span class="arch-icon" aria-hidden="true">📜</span><span>Смерть Олександри Демидівни (30.03.1861)</span></button><button type="button" class="arch-chip" data-doc="doc_11"><span class="arch-icon" aria-hidden="true">📜</span><span>Шлюб Костянтина й Тетяни Бакалової (23.09.1864)</span></button><button type="button" class="arch-chip" data-doc="doc_12"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Юліана (21.06.1865)</span></button></div></div>
+</article></section><section class="book-page book-chapter-wrap" id="wrap-5"><article class="book-chapter" id="chapter-5" data-chapter="5">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ V &bull; 1865–1913</div>
+    <h2>«Дометій, Анна та їхні сини»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap"><strong>Юліан</strong>, син Костянтина від другого шлюбу з <strong>Тетяною Єрмолаївною Бакаловою</strong>, народився <strong>21 червня 1865 року</strong>. Коли він змужнів, то <strong>21 січня 1890 року</strong> взяв шлюб із <strong>Софією Никифорівною</strong>: за метричним записом нареченому було <strong>24 роки</strong>, нареченій — <strong>19 років</strong>.</p>
+<p>Наступну широку картину всієї великої родини дають <strong>сповідні відомості 1913 року</strong> — важливе церковне джерело, яке фіксує склад кожного двору напередодні Першої світової війни. У головному господарстві в одному дворі записані:</p>
+<ul>
+<li><strong>Дометій (Даміан) Костянтинович Савчук</strong> — <strong>67 років</strong> (за метрикою він народився <strong>6 серпня 1843 року</strong>, тож у 1913 році йому виповнювалося 70 — звична для сповідних книг неточність у 2–3 роки);
+</li>
+<li>його дружина <strong>Анна Павлівна</strong> — <strong>66 років</strong> (у родинному дереві зазначено приблизний рік народження <strong>1842</strong>, що дає розбіжність близько 5 років);
+</li>
+<li>їхній син <strong>Димитрій (Дмитро)</strong> — <strong>28 років</strong> (народився <strong>26 жовтня 1882 року</strong>; фактично ~30–31 рік), його дружина <strong>Феодора Олексіївна</strong> — <strong>28 років</strong>, та їхні діти: <strong>Антоніна</strong> — <strong>7 років</strong> (народилася <strong>29 квітня 1905 року</strong>), <strong>Наталія</strong> — <strong>3 роки</strong>, <strong>Маріана</strong> — <strong>1 рік</strong>.
+</li>
+</ul>
+<p>У тому ж дворі при Дометієві записана й родина його молодшого брата <strong>Федора (Феодора) Костянтиновича</strong> — віком <strong>43 роки</strong>, із дружиною <strong>Федосією Ісидорівною</strong> (<strong>44 роки</strong>), сином <strong>Михайлом</strong> (<strong>24 роки</strong>), невісткою <strong>Параскевією Георгіївною</strong> (<strong>24 роки</strong>) та онукою <strong>Епістинією</strong> (<strong>4 роки</strong>). Хроніка звертає увагу на суттєву розбіжність: Федір Костянтинович — та сама особа, що й трирічний Федір із ревізії 1858 року (тобто близько 1855 р.н.), але в сповідних відомостях 1913 року його вік записаний як 43 роки, що приблизно на 15 років менше за очікуваний.</p>
+<p>Старші сини Дометія — <strong>Василь</strong> та <strong>Олексій</strong> — на 1913 рік уже мали власні окремі господарства:</p>
+<ul>
+<li><strong>Двір Василя (Василія) Дометійовича.</strong> У сповідних 1913 року Василеві вказано <strong>41 рік</strong> (що відповідає даті народження <strong>26 квітня 1872 року</strong>), його дружині <strong>Олександрі Пилипівні (Александрі Филиповій)</strong> — <strong>40 років</strong> (близько 1871 р.н.). Першим шлюбом Василій Дометійович одружився <strong>25 жовтня 1892 року</strong> з <strong>Матроною Георгіївною Петруковою</strong> (за метричним записом); другим шлюбом (у родинній схемі біля Олександри стоїть примітка «2 брак») він був одружений з <strong>Олександрою Пилипівною</strong>. У господарстві Василя в 1913 році записані п'ятеро дітей: <strong>Іосиф</strong> — <strong>17 років</strong>, <strong>Адам</strong> — <strong>11 років</strong>, <strong>Анна</strong> — <strong>7 років</strong>, <strong>Осип</strong> — <strong>4 роки</strong> та <strong>Юстина</strong> — <strong>2 роки</strong> (форми <em>Іосиф</em> та <em>Осип</em> зафіксовані саме так в одному й тому ж документі).
+</li>
+</ul>
+<ul>
+<li><strong>Двір Олексія Дометійовича.</strong> Олексій (народився <strong>14 березня 1869 року</strong>) у сповідних 1913 року записаний у віці <strong>42 років</strong>, його дружина <strong>Матрона Олександрівна Матвійчук</strong> — <strong>45 років</strong> (народилася <strong>8 листопада 1868 року</strong>). Їхній шлюб відбувся <strong>1 листопада 1887 року</strong> — у схемі збереглася примітка про «шість шлюбів, укладених в один день» (велика кількість вінчань та весіль 1 листопада в Україні пов'язана з церковним календарем і давніми народними традиціями, оскільки і за старим стилем у церковному календарі того часу, і нині за новоюліанським календарем на цю дату припадає <strong>день пам'яті святих безсрібників Косми і Даміана — Осінні Кузьминки</strong>, які в народі вважаються покровителями шлюбу та сімейного вогнища); дата смерті Матрони невідома. У шлюбі Олексія й Матрони народилися:
+<ul>
+<li><strong>Феодосія</strong> (<strong>29 травня 1893 року</strong>, Кикова — <strong>1991</strong>, США);
+</li>
+<li><strong>Акиліна</strong> — у сповідних 1913 року їй вказано <strong>7 років</strong> (~1905–1906 р.н.), але в родинній хроніці зазначено, що вона була приблизно на два роки старша за Данила і, ймовірно, народилася у <strong>1903–1904 роках</strong>, оскільки її запис не знайдено в метриках за 1905–1907 роки; точна дата залишається непідтвердженою;
+</li>
+<li><strong>Анна</strong> — померла <strong>6 серпня 1905 року</strong> у віці <strong>2 років</strong> (у метриці причина смерті вказана як «дитяча сухотка»);
+</li>
+<li><strong>Адам Савчук</strong> — народився <strong>2 червня 1906 року</strong> (у сповідних відомостях 1913 року в господарстві Олексія його немає);
+</li>
+<li><strong>Данило (Даниїл) Олексійович Савчук</strong> — народився <strong>20 грудня 1909 року за старим стилем</strong> (у сповідних 1913 року записаний як <strong>5-річний</strong>, тобто з розбіжністю близько півтора-двох років; точний перерахунок на новий стиль — <strong>2 січня 1910 року</strong>, хоча пізніші документи дають <strong>3 січня 1910 року</strong> з похибкою в один день). Він прожив довге життя і помер <strong>17 червня 1977 року</strong> у Звягелі.
+</li>
+</ul>
+</li>
+</ul>
+<p>Окремим домом жила й <strong>гілка Юліана Костянтиновича</strong> (молодшого дядька Дометієвих синів): у сповідних відомостях 1913 року <strong>Юліану</strong> записано <strong>46 років</strong> (народився 1865 року), дружині <strong>Софії</strong> — <strong>45 років</strong> (що дещо розходиться з 19 роками на шлюбі 1890 року), а разом із ними — п'ятеро дітей: <strong>Фома</strong> (<strong>19 років</strong>), <strong>Андрій</strong> (<strong>16 років</strong>), <strong>Євфросинія</strong> (<strong>12 років</strong>), <strong>Йосип</strong> (<strong>9 років</strong>) та <strong>Олександр</strong> (<strong>3 роки</strong>).</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>Півстоліття між реформою 1861 року та Першою світовою війною докорінно змінило волинське село: селяни отримали особисту свободу, проте зіткнулися з малоземеллям і викупними платежами, які остаточно скасували лише після революції 1905–1907 років. Столипінська аграрна реформа (з 1906 року) відкрила шлях до виходу на відруби й хутори, посилювалася трудова міграція та еміграція до Америки. Сповідні відомості — щорічні парафіяльні списки прихожан, що приходили на сповідь і причастя, — стали після припинення ревізій (остання відбулася в 1858 році) найповнішим джерелом про склад селянських родин, хоча вік у них часто записували приблизно.</p></aside>
+<aside class="chapter-footnote">Розбіжності, зафіксовані в документах 1913 року: вікові неточності в межах 1–5 років (Юліан — 46 замість ~48, Софія — 45 замість ~42, Дометій — 67 замість ~70, Анна Павлівна — 66 замість ~71, Димитрій — 28 замість ~31, Данило — 5 замість ~3–4); значне омолодження віку Федора Костянтиновича (43 роки замість очікуваних ~58 за ревізією 1858 року); відсутність Адама (1906) у списку 1913 року; розбіжність щодо року народження Акиліни.</aside>
+  </div>
+  <div class="archival-shelf"><div class="archival-shelf-title">Першоджерела до розділу</div><div class="archival-chips"><button type="button" class="arch-chip" data-doc="doc_13"><span class="arch-icon" aria-hidden="true">📜</span><span>Смерть Юрія Савчука (06.04.1867)</span></button><button type="button" class="arch-chip" data-doc="doc_14"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Олексія (14.03.1869)</span></button><button type="button" class="arch-chip" data-doc="doc_15"><span class="arch-icon" aria-hidden="true">📜</span><span>Шлюб Олексія та Матрони (01.11.1887)</span></button><button type="button" class="arch-chip" data-doc="doc_16"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Феодосії (29.05.1893)</span></button><button type="button" class="arch-chip" data-doc="doc_17"><span class="arch-icon" aria-hidden="true">📜</span><span>Народження Данила (20.12.1909 ст. ст.)</span></button><button type="button" class="arch-chip" data-doc="doc_18"><span class="arch-icon" aria-hidden="true">📜</span><span>Сповідні 1913 р.: Дометій</span></button><button type="button" class="arch-chip" data-doc="doc_19"><span class="arch-icon" aria-hidden="true">📜</span><span>Сповідні 1913 р.: Олексій</span></button><button type="button" class="arch-chip" data-doc="doc_20"><span class="arch-icon" aria-hidden="true">📜</span><span>Сповідні 1913 р.: Василь</span></button><button type="button" class="arch-chip" data-doc="doc_21"><span class="arch-icon" aria-hidden="true">📜</span><span>Сповідні 1913 р.: Юліан</span></button></div></div>
+</article></section><section class="book-page book-chapter-wrap" id="wrap-6"><article class="book-chapter" id="chapter-6" data-chapter="6">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ VI &bull; 1913–1921</div>
+    <h2>«Війна і кордон»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap">Напередодні великого європейського зламу родинне дерево зупиняється на зрізі <strong>сповідних відомостей 1913 року</strong> — останнього великого мирного документа перед роками воєн і потрясінь. На той момент велика родина Савчуків складалася з кількох дворів. Старший <strong>Дометій</strong> (67 років) і <strong>Анна Павлівна</strong> (66) жили в одному дворі із сином <strong>Димитрієм</strong> (28 років, нар. 26.10.1882), його дружиною <strong>Феодорою</strong> (28) та їхніми дітьми — <strong>Антоніною</strong> (7 років, нар. 29.04.1905), <strong>Наталією</strong> (3) і <strong>Маріаною</strong> (1), а також із братом Дометія <strong>Федором</strong> (43), його дружиною <strong>Федосією</strong> (44), сином <strong>Михайлом</strong> (24), невісткою <strong>Параскевією</strong> (24) та онукою <strong>Епістинією</strong> (4). Окремо господарювали сини Дометія: <strong>Василь</strong> (41) з <strong>Олександрою</strong> (40) та дітьми — <strong>Іосифом</strong> (17), <strong>Адамом</strong> (11), <strong>Анною</strong> (7), <strong>Осипом</strong> (4) і <strong>Юстиною</strong> (2); та <strong>Олексій</strong> (42, нар. 14.03.1869) з <strong>Матроною</strong> (45) і молодшими дітьми — <strong>Акиліною</strong> (7) і <strong>Данилом</strong> (5, нар. 20.12.1909 ст. ст.). Окремою гілкою стояв дім <strong>Юліана</strong> (46) і <strong>Софії</strong> (45) з дітьми <strong>Фомою</strong> (19), <strong>Андрієм</strong> (16), <strong>Євфросинією</strong> (12), <strong>Йосипом</strong> (9) та <strong>Олександром</strong> (3).</p>
+<p>За рік після цього перепису вибухнула Перша світова війна, а слідом за нею — революція та роки визвольних і громадянських змагань. Дорослі чоловіки й юнаки призовного віку з цього перепису — <strong>Димитрій Дометійович</strong> (1882 р.н., на початок війни 31 рік), <strong>Михайло Федорович</strong> (~24 роки в 1913-му), <strong>Фома Юліанович</strong> (~19 років у 1913-му), <strong>Іосиф Васильович</strong> (~17 років у 1913-му) та <strong>Андрій Юліанович</strong> (~16 років у 1913-му) — у 1914–1920 роках перебували у призовному віці й могли бути мобілізовані на фронт. Натомість молодші хлопці — десятилітній у 1914 році <strong>Йосип Юліанович</strong> (~9 років у 1913-му), п'ятирічний <strong>Данило Олексійович</strong> (1909 р.н.) та трирічний <strong>Олександр Юліанович</strong> (~3 роки у 1913-му) — зустріли ці буремні роки ще дітьми. Документи не зберегли відомостей про участь когось із Савчуків у бойових діях чи про воєнні втрати в родині, тож усе це залишається лише вірогідним історичним припущенням.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p><strong>1914–1918 роки</strong> — Перша світова війна. Волинь опинилася у прифронтовій смузі Південно-Західного фронту російської армії: у <strong>1915 році</strong> влада примусово депортувала з краю німців-колоністів, а західні повіти губернії зайняли австро-німецькі війська; у <strong>1916 році</strong> неподалік розгортався Брусилівський прорив, тоді як Звягель (Новоград-Волинський) залишався тиловою базою фронту. У <strong>лютому (березні за новим стилем) 1917 року</strong> відбулася Лютнева революція, а <strong>25 жовтня (7 листопада за н. ст.) 1917 року</strong> — Жовтневий переворот. Після Брестського миру <strong>8 (21) лютого 1918 року</strong> до Новограда-Волинського вступили німецькі війська, які залишалися там до кінця 1918 року. Протягом <strong>1918–1920 років</strong> місто неодноразово переходило з рук у руки між армією УНР, гетьманською владою, більшовиками та польськими силами: у <strong>серпні 1919 року</strong> місто зайняли більшовицькі війська, навесні 1920-го тут тримало оборону польське військо, а в <strong>червні 1920 року</strong> під час Новоград-Волинської операції точилися запеклі бої вздовж річки Случ. Після підписання <strong>прелімінарного миру в жовтні 1920 року</strong> та остаточного <strong>Ризького мирного договору 18 березня 1921 року</strong> державний кордон розсік Волинь: Західна Волинь відійшла до Польщі, а <strong>Новоград-Волинський залишився в радянській Україні</strong>, ставши прикордонним містом поблизу польського рубежу. Джерела: Вікіпедія, «Звягель», «Ризький мирний договір (1921)», «Новоград-Волинська операція (1920)»; родинна хроніка.</p></aside>
+<p><strong>Побут і можливий вплив на родину.</strong> Вісім років воєн, мобілізацій, продрозкладок, реквізицій коней і збіжжя, пошестей тифу та безнастанної зміни влад неминуче мали тяжко позначитися на кожній селянській родині Звягельщини. Для малого Данила Олексійовича це були роки дитинства, яке минало під гуркіт прифронтових обозів і тривогу нового, уже радянського кордону. Проте конкретні долі, переміщення чи втрати Савчуків у 1914–1921 роках документами не підтверджені, тому їх не домислюємо — фіксуємо лише історичне тло, у якому родина увійшла в XX століття.</p>
+  </div>
+  
+</article></section><section class="book-page book-chapter-wrap" id="wrap-7"><article class="book-chapter" id="chapter-7" data-chapter="7">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ VII &bull; 1921–1937</div>
+    <h2>«Данило»</h2>
+  </header>
+  <div class="portrait-strip"><figure class="portrait-card" data-doc="doc_22" tabindex="0" role="button" aria-label="Відкрити фото: Данило Олексійович Савчук (1909–1977)"><img src="photos/Savchuk Daniyl.jpg" alt="Данило Олексійович Савчук (1909–1977)" loading="lazy" /><figcaption>Данило Олексійович Савчук (1909–1977)</figcaption></figure><figure class="portrait-card" data-doc="doc_23" tabindex="0" role="button" aria-label="Відкрити фото: Анна Савчук (1917–2007)"><img src="photos/Savchuk Anna.jpg" alt="Анна Савчук (1917–2007)" loading="lazy" /><figcaption>Анна Савчук (1917–2007)</figcaption></figure></div>
+  <div class="chapter-body">
+    <p class="dropcap"><strong>Данило Олексійович Савчук</strong> народився <strong>20 грудня 1909 року за старим стилем</strong> (метричний запис зберігся: ДАЖО, ф. 1, оп. 77, спр. 1485). У пізніших радянських документах його день народження записано вже за новим стилем — <strong>3 січня 1910 року</strong>, із похибкою в один день, адже точний календарний перерахунок відповідає <strong>2 січня 1910 року</strong>.</p>
+<p>Він зростав у родині <strong>Олексія Дометійовича Савчука</strong> (нар. 14.03.1869) та <strong>Матрони Олександрівни Матвійчук</strong> (нар. 08.11.1868; вінчання відбулося 01.11.1887 — у родинній схемі збереглася примітка про «шість шлюбів в один день»; дата смерті Матрони невідома). Серед старших братів і сестер Данила хроніка називає <strong>Феодосію</strong> (29.05.1893), <strong>Анну</strong> (померла 06.08.1905 у віці 2 років від «дитячої сухотки»), <strong>Акиліну</strong> (імовірно 1903–1904 р.н.; точна дата не підтверджена) та <strong>Адама</strong> (02.06.1906).</p>
+<p>Згодом Данило одружився з <strong>Анною</strong> — уродженкою села <strong>Кизомис</strong> на Херсонщині (народилася <strong>22 серпня 1917 року</strong>). Дата їхнього шлюбу невідома. Відомо лише, що їхній первісток <strong>Володимир Данилович Савчук</strong> народився <strong>23 лютого 1938 року в Херсоні</strong>. Чому саме Херсон став місцем народження перших трьох дітей Данила й Анни (у 1938, 1940 і 1946 роках), документи не пояснюють. За усними родинними міркуваннями, Анна походила з Кизомиса (Херсонська область), а переїзд Данила на південь міг бути пов'язаний із Голодомором 1932–1933 років — проте це лишається <strong>припущенням</strong>, не підтвердженим документально.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>На початку 1920-х років політика НЕПу дала селянству короткий перепочинок після воєн і продрозкладки. Проте з <strong>1929–1933 років</strong> розгорнулася примусова колективізація: розкуркулення, вилучення худоби й реманенту, нищівні хлібозаготівлі, які спричинили <strong>Голодомор 1932–1933 років</strong> — геноцид українського народу, що охопив і край Звягеля. На другу половину 1930-х припав також «Великий терор», хоча жодних свідчень про репресії чи втрати в нашій гілці родини Савчуків документи не містять. Джерела: Вікіпедія, «Голодомор в Україні (1932—1933)»; родинна хроніка.</p></aside>
+<p><strong>Голодомор у селі Кикова (документи сільради та свідчення очевидців).</strong> За матеріалами «Національної книги пам'яті жертв Голодомору в Україні» (Житомирська область, с. 951), село <strong>Кикова</strong> у 1932–1933 роках входило до складу Киківської сільради <strong>Новоград-Волинського району Київської області</strong> (Житомирську область було утворено пізніше, у 1937 році). За довідкою сільради, у 1932–1933 роках у селі загинуло від голоду <strong>10 осіб</strong>, чиї імена вдалося встановити (усі померли 1933 року): <strong>Петрук Клим Гнатович</strong>, <strong>Савчук Анастасія Василівна</strong>, <strong>Савчук Василь Михайлович</strong>, <strong>Савчук Михайло Петрович</strong>, <strong>Савчук Петро Михайлович</strong>, <strong>Савчук Платон Михайлович</strong>, <strong>Савчук Прасковія Михайлівна</strong>, <strong>Савчук Секлета Михайлівна</strong>, <strong>Тимощук Василь Миколайович</strong> та <strong>Тимощук Яків Миколайович</strong>.</p>
+<p>Увагу привертає велика кількість загиблих із прізвищем Савчук — але, за підтвердженим свідченням родини, <strong>жоден із цих загиблих не належить до нашої родинної гілки</strong> (у ревізії 1834 року в Киковій значилися дві сім'ї Савчуків, і родинний зв'язок із другою гілкою документами не доведено).</p>
+<p>Про трагедію тих місяців свідчить запис спогадів жителя краю <strong>Харченка Василя Антоновича</strong> (1926 р.н., у 1932–1933 роках проживав у с. Киковій; записав у 2006 році директор краєзнавчого музею <strong>Жовтюк О. М.</strong>, там само, с. 951):</p>
+<blockquote class="testimony">«В ті роки селяни проживали хутірною системою. Наша хата стояла на Вереску, це землі між Киковою та Киянкою. До 1932 року, тобто до колективізації, жили ми досить пристойно. Мали господарство, і хоча нас було п'ятеро дітей у сім'ї, ми не відчували нестачі в продуктах харчування. В нашому селі примусова колективізація розпочалась під осінь 1932 року. Пам'ятаю, що в один із днів до нас у хату прийшли кілька чоловік і один із них (як потім виявилось, голова сільради) заявив, що, якщо завтра не подасте заяву у колгосп, будете розкулачені та вивезені з села. Через кілька днів батьки змушені були все, що було у господарстві (дві пари коней, три корови і молодняк, птицю, віз, борони, плуг), віддати у колгосп, хата залишилася пустою, їсти вже не було нічого. Рятувала картопля, яка залишилась, насіння льону і конопель. Зиму перебились».</blockquote>
+<p>Так через чужу, але земляцьку пам'ять проступає побут початку 1930-х: пусті хати після розкуркулення, забраний реманент, виживання мерзлою картоплею та насінням льону. Як саме пережили ті роки Данило й його найближчі рідні, документи не розповідають — у хроніці між 1913 і 1938 роками лишається тиша, яка обривається вже на півдні України, у Херсоні.</p>
+  </div>
+  <div class="archival-shelf"><div class="archival-shelf-title">Першоджерела до розділу</div><div class="archival-chips"><button type="button" class="arch-chip" data-doc="doc_24"><span class="arch-icon" aria-hidden="true">📜</span><span>Свідчення В. Харченка (Книга пам&#x27;яті, с. 951)</span></button><button type="button" class="arch-chip" data-doc="doc_25"><span class="arch-icon" aria-hidden="true">📜</span><span>Мартиролог с. Кикова (1932–1933)</span></button></div></div>
+</article></section><section class="book-page book-chapter-wrap" id="wrap-8"><article class="book-chapter" id="chapter-8" data-chapter="8">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ VIII &bull; 1938–1951</div>
+    <h2>«Війна»</h2>
+  </header>
+  
+  <div class="chapter-body">
+    <p class="dropcap">Кінець 1930-х років у родині Данила Олексійовича Савчука позначений народженням старших дітей — ще напередодні Другої світової війни. Першим у списку нащадків Данила й Анни зазначено <strong>Володимира Даниловича Савчука</strong> — він народився <strong>23 лютого 1938 року в Херсоні</strong>. Другим там само, у Херсоні, <strong>19 березня 1940 року</strong> з'явився на світ <strong>Павло Савчук</strong>. Обидва записи залишають без точної відповіді питання про обставини життя родини на півдні. За усними родинними переказами, <strong>Анна походила з Кизомиса на Херсонщині, тож це був її рідний край</strong>, а переїзд туди Данила міг стати наслідком Голодомору 1932–1933 років — проте це лише припущення, не закріплене в документах.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p><strong>8 липня 1941 року</strong> німецькі війська захопили Новоград-Волинський (Звягель): за свідченнями краєзнавців, напередодні, 7 липня, передові частини зайняли ДОТи на західній околиці міста, а ввечері 8 липня укріпрайон прорвали. За місяць, у <strong>серпні 1941 року</strong> (за Енциклопедією України — 19 серпня), під німецькою окупацією опинився і <strong>Херсон</strong>. Окупація Новограда-Волинського тривала до <strong>січня 1944 року</strong> (місцеві краєзнавці датують визволення міста <strong>3 січня 1944 року</strong>, що узгоджується зі згадкою хроніки «січень 1944»), а Херсон визволили в <strong>березні 1944 року</strong> (12–13 березня). За підсумковим актом комісії з розслідування злочинів нацизму (липень 1941 — грудень 1944), у Новограді-Волинському загинуло понад 44 тисячі осіб: близько 30 тисяч військовополонених (зокрема в нацистському таборі № 201, облаштованому в будівлях шкіл № 2 та № 5) і 14 тисяч мирних жителів, половину з яких — 7 тисяч — закатували гестапо й поліція в міській в'язниці. Джерела: «Окупація та визволення Новограда у фактах і цифрах краєзнавців» (novograd.city); Енциклопедія історії України; Вікіпедія, «Херсон».</p></aside>
+<p>Де саме родина Савчуків пережила воєнні роки, документи не свідчать. Доля Анни, Данила та малих Володимира й Павла під час окупації лишається невідомою: жодних записів про евакуацію, призов чи перебування в окупації у родинній хроніці немає. Стрічка фактів відновлюється лише після війни — і знову через дати народження дітей:</p>
+<ul>
+<li><strong>Дмитро Савчук</strong> народився <strong>5 вересня 1946 року в Херсоні</strong> (уже за два з половиною роки після визволення міста);
+</li>
+<li><strong>Віктор Савчук</strong> — <strong>16 травня 1949 року в Новограді-Волинському</strong>;
+</li>
+<li><strong>Галина (у заміжжі Степанчук)</strong> — <strong>31 липня 1951 року в Новограді-Волинському</strong>.
+</li>
+</ul>
+<p>Ця географія дат говорить лише про одне: між восени 1946-го та весною 1949 року родина остаточно повернулася з Херсонщини на Волинь і осіла в Новограді-Волинському. Точний час і причини повернення хроніка не зберегла.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка (повоєнна відбудова)</div><p>Одразу після визволення в Новограді-Волинському відновили роботу 70 підприємств і установ; упродовж 1944–1945 років у місті відбудували 13 340 квадратних метрів житла та міську лікарню на 200 ліжок. Із січня 1944 до листопада 1946 року в місті діяли 42 військові госпіталі — Новоград-Волинський роками залишався важливим прифронтовим і тиловим шпитальним осередком. Джерело: «Окупація та визволення Новограда у фактах і цифрах краєзнавців» (novograd.city).</p></aside>
+<p>Саме в цьому повоєнному місті, що поволі піднімалося з руїн, Савчуки пустили нове коріння: тут народилися Віктор і Галина, тут згодом знайшли спокій і самі батьки — <strong>Данило</strong> помер <strong>17 червня 1977 року</strong> у Звягелі, а <strong>Анна Савчук</strong> — <strong>11 лютого 2007 року</strong> у Новограді-Волинському на 90-му році життя (у віці 89 років). Оповідь не береться домислювати воєнні випробування, про які мовчать архіви. Для цієї гілки родини війна постає передусім як рубіж часу: до неї — народження Володимира (23.02.1938) й Павла (19.03.1940) у Херсоні, після неї — народження Дмитра (05.09.1946) там само, а згодом Віктора (16.05.1949) та Галини (31.07.1951) уже в рідному краї на Волині.</p>
+  </div>
+  
+</article></section><section class="book-page book-chapter-wrap" id="wrap-9"><article class="book-chapter" id="chapter-9" data-chapter="9">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ IX &bull; 1951–1988</div>
+    <h2>«Місто і роки»</h2>
+  </header>
+  <div class="portrait-strip"><figure class="portrait-card" data-doc="doc_26" tabindex="0" role="button" aria-label="Відкрити фото: Володимир Данилович Савчук (1938–2004)"><img src="photos/Volodymyr Danylovych.jpg" alt="Володимир Данилович Савчук (1938–2004)" loading="lazy" /><figcaption>Володимир Данилович Савчук (1938–2004)</figcaption></figure><figure class="portrait-card" data-doc="doc_27" tabindex="0" role="button" aria-label="Відкрити фото: Євдокія Іванівна Савчук (Жернова, 1942–2025)"><img src="photos/Evdokia_Savchuk.jpg" alt="Євдокія Іванівна Савчук (Жернова, 1942–2025)" loading="lazy" /><figcaption>Євдокія Іванівна Савчук (Жернова, 1942–2025)</figcaption></figure></div>
+  <div class="chapter-body">
+    <p>Повоєнний Новоград-Волинський поволі входив у ритм мирного життя. У хроніці наступне покоління роду веде старший син Данила — <strong>Володимир Данилович Савчук</strong> (23 лютого 1938, Херсон — 20 червня 2004, у віці 66 років, Новоград-Волинський) та його дружина <strong>Євдокія Іванівна (у дівоцтві Жернова)</strong> (15 березня 1942, Новоград-Волинський — 14 березня 2025, у віці 82 років). Дата їхнього весілля в хроніці не зафіксована, проте збереглися точні дати народження їхніх дітей:</p>
+<ul>
+<li>син <strong>Сергій Володимирович Савчук</strong> народився <strong>25 травня 1965 року</strong> в Новограді-Волинському;
+</li>
+<li>донька <strong>Анжела (у заміжжі Оржиховська)</strong> народилася <strong>1 липня 1972 року</strong> там само, у Новограді-Волинському.
+</li>
+</ul>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>Перші повоєнні роки місто ще жило під знаком відбудови: майже три роки поспіль, із січня 1944 по листопад 1946 року, у Новограді-Волинському працювали 42 військові госпіталі. Згодом настали десятиліття так званої «відлиги» й епохи застою — житлове будівництво, робота підприємств і військових частин, звичайні радянські будні. Окремих побутових свідчень про дитинство Сергія й Анжели в хроніці немає, тому загальний історичний фон не замінює собою браку родинних документів.</p></aside>
+<p class="dropcap">Подальша лінія родини з'єднує Волинь із Росією та Німеччиною. <strong>Сергій Володимирович Савчук</strong> одружився з <strong>Валентиною</strong> (<strong>10 лютого 1965 року</strong>, Рязань — <strong>29 січня 2016 року</strong>, у віці 50 років, Новоград-Волинський). Точної дати шлюбу хроніка не називає, однак за усними родинними переказами відомо, що Сергій і Валентина познайомилися й одружилися в <strong>Рязані</strong>, де він навчався в <strong>Рязанському вищому військовому автомобільному інженерному училищі</strong> — одному з провідних військових навчальних закладів СРСР, що готував офіцерів-інженерів для автомобільних військ.</p>
+<p>У подружжя Сергія та Валентини народилися двоє синів:</p>
+<ul>
+<li><strong>Сергій Сергійович Савчук</strong> — <strong>4 січня 1988 року</strong>, <strong>Потсдам, НДР (ГДР)</strong> (таке місце народження вказано в письмовій хроніці; за усними розповідями родини, хлопчик народився в <strong>Рехагені</strong> — обидві згадки зберігаємо поруч, не згладжуючи розбіжності). Поява сина в Німеччині пов'язана з військовою службою батька: Сергій Володимирович проходив службу в Групі радянських військ у Німеччині;
+</li>
+<li><strong>Роман Сергійович Савчук</strong> — <strong>10 квітня 1994 року</strong>, народився вже в <strong>Новограді-Волинському</strong> (на час укладання хроніки в 2026 році — 32 роки).
+</li>
+</ul>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p>Група радянських військ у Німеччині (ГРВН; з 1989 року — Західна група військ) дислокувалася на території Східної Німеччини (НДР) з 1945–1946 років; її головним штабним осередком був гарнізон Вюнсдорф, а Потсдам та навколишні гарнізони (зокрема Рехаген поблизу Вюнсдорфа) входили до великої мережі радянських військових містечок. Виведення радянських, а згодом російських військ із Німеччини відбувалося у <strong>1991–1994 роках</strong> і завершилося в серпні 1994 року. Джерело: Вікіпедія, «Група радянських військ у Німеччині».</p></aside>
+<p>Так радянські десятиліття — від повоєнної відбудови й «відлиги» до перебудови кінця 1980-х — закарбувалися в родоводі Савчуків не гаслами й не Чорнобильською катастрофою 1986 року (яка в усних родинних переказах не згадується і залишається лише тлом епохи), а стриманими, але точними віхами: народженням дітей у Новограді-Волинському, навчанням у Рязані та офіцерською службою на німецькій землі.</p>
+  </div>
+  
+</article></section><section class="book-page book-chapter-wrap" id="wrap-10"><article class="book-chapter" id="chapter-10" data-chapter="10">
+  <header class="chapter-head">
+    <div class="chapter-kicker">Розділ X &bull; 1991–2025</div>
+    <h2>«Сучасність»</h2>
+  </header>
+  <div class="portrait-strip"><figure class="portrait-card" data-doc="doc_28" tabindex="0" role="button" aria-label="Відкрити фото: Сергій Володимирович Савчук (нар. 1965)"><img src="photos/Serhii Volodymyrovych.jpeg" alt="Сергій Володимирович Савчук (нар. 1965)" loading="lazy" /><figcaption>Сергій Володимирович Савчук (нар. 1965)</figcaption></figure><figure class="portrait-card" data-doc="doc_29" tabindex="0" role="button" aria-label="Відкрити фото: Валентина Савчук (1965–2016)"><img src="photos/Valentina_Savchuk.jpg" alt="Валентина Савчук (1965–2016)" loading="lazy" /><figcaption>Валентина Савчук (1965–2016)</figcaption></figure></div>
+  <div class="chapter-body">
+    <p class="dropcap"><strong>1991 рік</strong> став вододілом не лише в історії країни, а й у самій родинній хроніці. Того року Україна проголосила незалежність — і саме цим роком у родоводі позначено <strong>смерть Феодосії Олексіївни</strong> (народилася <strong>29 травня 1893 року</strong> в селі Кикова, померла <strong>1991 року в США</strong>). Старша сестра Данила Савчука, представниця сьомого коліна від найстаршого відомого предка Ісая (прапрапраправнучка через чоловічу лінію Ісай — Григорій — Юрій — Костянтин — Дометій — Олексій), прожила майже ціле століття і скінчила свій шлях за океаном. Коли й за яких обставин вона емігрувала до Сполучених Штатів, документи не повідомляють: між волинським селом кінця XIX століття й Америкою кінця XX століття збереглися лише дві крайні точки на осі часу.</p>
+<aside class="callout history-note"><div class="callout-label">Історична довідка</div><p><strong>24 серпня 1991 року</strong> Верховна Рада ухвалила Акт проголошення незалежності України, що започаткувало новітню добу державності. У 1991–1994 роках завершилося виведення колишніх радянських військ із території Німеччини (ГРВН / ЗГВ), а 1990-ті роки принесли нову хвилю трудової та родинної еміграції за кордон. У <strong>2014 році</strong> почалася, а <strong>24 лютого 2022 року</strong> розгорнулася повномасштабна війна Росії проти України, яка спричинила нову велику хвилю вимушеної еміграції українських родин, зокрема до Польщі. Джерело: Вікіпедія, «Проголошення незалежності України», «Група радянських військ у Німеччині», «Російсько-українська війна».</p></aside>
+<p>У XXI столітті родина пережила низку тяжких прощань, що розтягнулися на двадцять один рік:</p>
+<ul>
+<li><strong>20 червня 2004 року</strong> у Новограді-Волинському помер <strong>Володимир Данилович Савчук</strong> (66 років);
+</li>
+<li><strong>8 травня 2005 року</strong> там само помер його брат <strong>Дмитро Данилович Савчук</strong> (58 років);
+</li>
+<li><strong>6 січня 2007 року</strong> у Новограді-Волинському помер ще один брат — <strong>Павло Данилович Савчук</strong> (66 років);
+</li>
+<li><strong>11 лютого 2007 року</strong> у віці <strong>89 років</strong> відійшла <strong>Анна Савчук</strong> (народжена 22 серпня 1917 року в Кизомисі) — дружина Данила Савчука, яка пройшла крізь усе XX століття, переживши чоловіка майже на тридцять років;
+</li>
+<li><strong>29 січня 2016 року</strong> у Новограді-Волинському передчасно померла <strong>Валентина Савчук</strong> (дружина Сергія Володимировича; народилася 10 лютого 1965 року в Рязані, прожила 50 років);
+</li>
+<li><strong>14 березня 2025 року</strong>, за один день до свого 83-річчя, померла <strong>Євдокія Іванівна Савчук (у дівоцтві Жернова)</strong> (народилася 15 березня 1942 року в Новограді-Волинському, прожила 82 роки) — дружина Володимира Даниловича.
+</li>
+</ul>
+<p>Водночас нитка роду триває в поколіннях тих, хто живе сьогодні (вік наведено станом на час укладання хроніки в 2026 році):</p>
+<ul>
+<li>молодші діти Данила й Анни — <strong>Віктор Данилович Савчук</strong> (нар. 16 травня 1949 року в Новограді-Волинському) та <strong>Галина Данилівна Степанчук</strong> (нар. 31 липня 1951 року в Новограді-Волинському);
+</li>
+<li>син Володимира й Євдокії <strong>Сергій Володимирович Савчук</strong> (нар. 25 травня 1965 року в Новограді-Волинському, 61 рік), який зібрав і записав усну пам'ять родини;
+</li>
+<li>його сестра <strong>Анжела Оржиховська</strong> (нар. 1 липня 1972 року в Новограді-Волинському, 54 роки), яка одружилася з <strong>Віктором Оржиховським</strong>, переїхала до <strong>США</strong> та виховує дітей — <strong>Едіка, Ніколаса й Саманту</strong>;
+</li>
+<li>сини Сергія Володимировича й Валентини — <strong>Сергій Сергійович Савчук</strong> (нар. 4 січня 1988 року в Потсдамі, за усними свідченнями — у Рехагені, НДР/ГДР; виріс уже в незалежній Україні) та <strong>Роман Сергійович Савчук</strong> (нар. 10 квітня 1994 року в Новограді-Волинському, 32 роки);
+</li>
+<li>наймолодший представник роду <strong>Лука Романович Савчук</strong> — син <strong>Романа</strong> та <strong>Катерини (Екатерини) Савчук</strong>, народився <strong>23 лютого 2024 року в Кракові (Польща)</strong>, де родина опинилася в еміграції через війну Росії проти України.
+</li>
+</ul>
+<aside class="callout summary-note"><div class="callout-label">Підсумок родоводу (від Ісая до Луки)</div><p>Пряма чоловіча лінія поєднує <strong>11 колін роду</strong> (або <strong>10 поколінь нащадків після Ісая</strong> — від пращура до прапрапрапрапрапрапраправнука): <strong>Ісай</strong> (~1732 або раніше) → <strong>Григорій</strong> (~1750) → <strong>Юрій</strong> (~1790) → <strong>Костянтин</strong> (~1815) → <strong>Дометій</strong> (1843) → <strong>Олексій</strong> (1869) → <strong>Данило</strong> (1909) → <strong>Володимир</strong> (1938) → <strong>Сергій</strong> (1965) → <strong>Роман</strong> (1994) → <strong>Лука</strong> (2024). Між розрахунковим роком народження <strong>Ісая</strong> (~1732 рік або раніше) та народженням <strong>Луки</strong> (23 лютого 2024 року) минуло <strong>близько 300 років</strong>. Символічно, що Лука народився того ж дня календаря — <strong>23 лютого</strong> — що й його прадід Володимир Данилович (23 лютого 1938 року, рівно через 86 років).</p></aside>
+<p>Три століття — від Ісая на Волині за часів Речі Посполитої до наймолодшого Луки у Кракові, нащадків у незалежній Україні та Сполучених Штатах XXI століття. Три великі історичні зламові епохи, дві зміни кордонів, вимушені дороги війни й еміграції, ревізькі казки, церковні метрики, сповідні списки й усні сімейні перекази. Документи зберегли імена, дати та родинні вузли — а все інше живе в пам'яті тих, хто продовжує цю історію.</p>
+  </div>
+  
+</article></section>
+
+      <!-- Colophon / Afterword -->
+      <section class="book-page colophon-page" id="colophon">
+        <div class="chapter-kicker">Післямова</div>
+        <h3>Про джерела видання</h3>
+        <p>
+          Цю художньо-документальну книгу укладено на основі родинної хроніки
+          <code>istoriia-simyi-savchuk.md</code>, архівних метричних і ревізьких матеріалів
+          Державного архіву Житомирської області (ДАЖО), свідчень «Національної книги пам'яті жертв
+          Голодомору в Україні» (Житомирська область, с. 951) та усних розповідей, зібраних і
+          записаних <strong>Сергієм Володимировичем Савчуком</strong>.
+        </p>
+        <p>
+          <a href="tree.html" class="ui-link">Перейти до інтерактивного родинного дерева й повного архіву сканів →</a>
+        </p>
+      </section>
+
+      <nav class="pager-nav" aria-label="Навігація по сторінках книги">
+        <button type="button" class="pager-btn" id="prevPageBtn">← Попередній розділ</button>
+        <div class="pager-status" id="pagerStatus">Титул • 1 / 12</div>
+        <button type="button" class="pager-btn" id="nextPageBtn">Наступний розділ →</button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Document Lightbox Modal -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <div class="modal-kind" id="modalKind">Архівний документ</div>
+        <div class="modal-title" id="modalTitle">Документ</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="ui-btn" id="zoomOutBtn">−</button>
+        <button type="button" class="ui-btn" id="zoomResetBtn">100%</button>
+        <button type="button" class="ui-btn" id="zoomInBtn">+</button>
+        <button type="button" class="ui-btn" id="closeModalBtn">✕ Закрити</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modalStage">
+      <img id="modalImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    const DOCS = {"doc_1": {"title": "Ревізія 1816 р. (1-ша сім'я)", "path": "revision/1816 - РЕВІЗІЯ - 1 сімя.png", "kind": "Архівний документ"}, "doc_2": {"title": "Смерть Агафії (11.11.1816)", "path": "found/1816 ноябрь 11.png", "kind": "Архівний документ"}, "doc_3": {"title": "Запис про смерть Фокіма (1818)", "path": "found/1818 Фокім помер.png", "kind": "Архівний документ"}, "doc_4": {"title": "Народження Юліани (16.03.1819)", "path": "found/1819 марта 16.png", "kind": "Архівний документ"}, "doc_5": {"title": "Смерть Марії, дочки Григорія (25.01.1830)", "path": "found/1830 января 25.png", "kind": "Архівний документ"}, "doc_6": {"title": "Ревізійна казка 1834 р. (1-ша сім'я)", "path": "revision/1834 - Ревізія.png", "kind": "Архівний документ"}, "doc_7": {"title": "Ревізійна казка 1834 р. (2-га сім'я)", "path": "revision/1834 - ревізія - 2 сімʼя.png", "kind": "Архівний документ"}, "doc_8": {"title": "Народження Дометія (06.08.1843)", "path": "found/1843 август 6 Дометій.png", "kind": "Архівний документ"}, "doc_9": {"title": "Ревізія 1858 р. (двір Юрія та Костянтина)", "path": "revision/1858 - Юрій Савчук.png", "kind": "Архівний документ"}, "doc_10": {"title": "Смерть Олександри Демидівни (30.03.1861)", "path": "found/1861 30 березня.png", "kind": "Архівний документ"}, "doc_11": {"title": "Шлюб Костянтина й Тетяни Бакалової (23.09.1864)", "path": "found/1864 сентябрь 23.png", "kind": "Архівний документ"}, "doc_12": {"title": "Народження Юліана (21.06.1865)", "path": "found/1865 июня 21.png", "kind": "Архівний документ"}, "doc_13": {"title": "Смерть Юрія Савчука (06.04.1867)", "path": "found/1867 6 Апреля Смерть Юрія.png", "kind": "Архівний документ"}, "doc_14": {"title": "Народження Олексія (14.03.1869)", "path": "found/1869 марта 14 Алексей.jpg", "kind": "Архівний документ"}, "doc_15": {"title": "Шлюб Олексія та Матрони (01.11.1887)", "path": "found/1887 брак Алексея и Матрони.png", "kind": "Архівний документ"}, "doc_16": {"title": "Народження Феодосії (29.05.1893)", "path": "found/1893 мая 29 Феодосія.jpg", "kind": "Архівний документ"}, "doc_17": {"title": "Народження Данила (20.12.1909 ст. ст.)", "path": "found/1909 20 декабря Даниил Савчук.png", "kind": "Архівний документ"}, "doc_18": {"title": "Сповідні 1913 р.: Дометій", "path": "revision/1913 Дементий Констрантинович.png", "kind": "Архівний документ"}, "doc_19": {"title": "Сповідні 1913 р.: Олексій", "path": "revision/1913 Алексей Даметиев.png", "kind": "Архівний документ"}, "doc_20": {"title": "Сповідні 1913 р.: Василь", "path": "revision/1913 Василий Дометиев.png", "kind": "Архівний документ"}, "doc_21": {"title": "Сповідні 1913 р.: Юліан", "path": "revision/1913 Іуліан Константинович.png", "kind": "Архівний документ"}, "doc_22": {"title": "Данило Олексійович Савчук (1909–1977)", "path": "photos/Savchuk Daniyl.jpg", "kind": "Родинне фото"}, "doc_23": {"title": "Анна Савчук (1917–2007)", "path": "photos/Savchuk Anna.jpg", "kind": "Родинне фото"}, "doc_24": {"title": "Свідчення В. Харченка (Книга пам'яті, с. 951)", "path": "golod1.png", "kind": "Архівний документ"}, "doc_25": {"title": "Мартиролог с. Кикова (1932–1933)", "path": "golod2.png", "kind": "Архівний документ"}, "doc_26": {"title": "Володимир Данилович Савчук (1938–2004)", "path": "photos/Volodymyr Danylovych.jpg", "kind": "Родинне фото"}, "doc_27": {"title": "Євдокія Іванівна Савчук (Жернова, 1942–2025)", "path": "photos/Evdokia_Savchuk.jpg", "kind": "Родинне фото"}, "doc_28": {"title": "Сергій Володимирович Савчук (нар. 1965)", "path": "photos/Serhii Volodymyrovych.jpeg", "kind": "Родинне фото"}, "doc_29": {"title": "Валентина Савчук (1965–2016)", "path": "photos/Valentina_Savchuk.jpg", "kind": "Родинне фото"}};
+    const SECTIONS = ["cover", "chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "chapter-6", "chapter-7", "chapter-8", "chapter-9", "chapter-10", "colophon"];
+    let currentIdx = 0;
+    let fontSize = 18;
+    let zoom = 1;
+
+    const rootEl = document.documentElement;
+    const bookShell = document.getElementById("bookShell");
+    const progressFill = document.getElementById("progressFill");
+    const pagerStatus = document.getElementById("pagerStatus");
+    const prevBtn = document.getElementById("prevPageBtn");
+    const nextBtn = document.getElementById("nextPageBtn");
+    const tocItems = Array.from(document.querySelectorAll(".toc-item"));
+
+    function getSectionEl(id) {
+      if (id === "cover" || id === "colophon") return document.getElementById(id);
+      return document.getElementById("wrap-" + id.replace("chapter-", ""));
+    }
+
+    function updatePagedDisplay() {
+      const isPaged = rootEl.getAttribute("data-view") === "paged";
+      SECTIONS.forEach((id, idx) => {
+        const wrap = getSectionEl(id);
+        if (wrap) {
+          wrap.classList.toggle("is-current", idx === currentIdx);
+        }
+      });
+
+      tocItems.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === SECTIONS[currentIdx]);
+      });
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.disabled = currentIdx === SECTIONS.length - 1;
+      const curId = SECTIONS[currentIdx];
+      const label = curId === "cover" ? "Титул" : curId === "colophon" ? "Післямова" : "Розділ " + curId.replace("chapter-", "");
+      pagerStatus.textContent = `${label} • ${currentIdx + 1} / ${SECTIONS.length}`;
+      progressFill.style.width = `${Math.round(((currentIdx + 1) / SECTIONS.length) * 100)}%`;
+    }
+
+    function goToSection(id) {
+      const idx = SECTIONS.indexOf(id);
+      if (idx === -1) return;
+      currentIdx = idx;
+      updatePagedDisplay();
+      if (rootEl.getAttribute("data-view") === "paged") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const el = getSectionEl(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    tocItems.forEach((btn) => {
+      btn.addEventListener("click", () => goToSection(btn.dataset.target));
+    });
+
+    document.getElementById("startReadingBtn").addEventListener("click", () => goToSection("chapter-1"));
+    prevBtn.addEventListener("click", () => { if (currentIdx > 0) goToSection(SECTIONS[currentIdx - 1]); });
+    nextBtn.addEventListener("click", () => { if (currentIdx < SECTIONS.length - 1) goToSection(SECTIONS[currentIdx + 1]); });
+
+    // View mode toggle
+    document.querySelectorAll("[data-view-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-view-btn]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        rootEl.setAttribute("data-view", btn.dataset.viewBtn);
+        updatePagedDisplay();
+      });
+    });
+
+    // Theme toggle
+    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-theme-btn]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        rootEl.setAttribute("data-theme", btn.dataset.themeBtn);
+      });
+    });
+
+    // Font size
+    document.getElementById("fontDownBtn").addEventListener("click", () => {
+      fontSize = Math.max(14, fontSize - 1);
+      rootEl.style.setProperty("--base-size", fontSize + "px");
+    });
+    document.getElementById("fontUpBtn").addEventListener("click", () => {
+      fontSize = Math.min(24, fontSize + 1);
+      rootEl.style.setProperty("--base-size", fontSize + "px");
+    });
+
+    // TOC toggle
+    document.getElementById("toggleTocBtn").addEventListener("click", () => {
+      bookShell.classList.toggle("toc-collapsed");
+    });
+
+    // Print
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // Scroll progress in continuous view
+    window.addEventListener("scroll", () => {
+      if (rootEl.getAttribute("data-view") !== "scroll") return;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH > 0) {
+        progressFill.style.width = Math.min(100, Math.round((window.scrollY / docH) * 100)) + "%";
+      }
+    });
+
+    // Keyboard navigation in paged mode
+    document.addEventListener("keydown", (e) => {
+      if (docModal.classList.contains("open")) {
+        if (e.key === "Escape") closeDoc();
+        return;
+      }
+      if (rootEl.getAttribute("data-view") === "paged") {
+        if (e.key === "ArrowRight" && currentIdx < SECTIONS.length - 1) goToSection(SECTIONS[currentIdx + 1]);
+        if (e.key === "ArrowLeft" && currentIdx > 0) goToSection(SECTIONS[currentIdx - 1]);
+      }
+    });
+
+    // Lightbox modal
+    const docModal = document.getElementById("docModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalKind = document.getElementById("modalKind");
+
+    function openDoc(did) {
+      const d = DOCS[did];
+      if (!d) return;
+      zoom = 1;
+      modalImg.style.transform = "scale(1)";
+      modalImg.src = d.path;
+      modalImg.alt = d.title;
+      modalTitle.textContent = d.title;
+      modalKind.textContent = d.kind;
+      docModal.classList.add("open");
+    }
+
+    function closeDoc() {
+      docModal.classList.remove("open");
+      modalImg.src = "";
+    }
+
+    document.querySelectorAll("[data-doc]").forEach((el) => {
+      el.addEventListener("click", () => openDoc(el.dataset.doc));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDoc(el.dataset.doc); }
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeDoc);
+    docModal.addEventListener("click", (e) => { if (e.target === docModal) closeDoc(); });
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      zoom = Math.min(3, zoom + 0.25);
+      modalImg.style.transform = `scale(${zoom})`;
+    });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      zoom = Math.max(0.5, zoom - 0.25);
+      modalImg.style.transform = `scale(${zoom})`;
+    });
+    document.getElementById("zoomResetBtn").addEventListener("click", () => {
+      zoom = 1;
+      modalImg.style.transform = "scale(1)";
+    });
+
+    updatePagedDisplay();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Історія родини Савчук — Родинна хроніка</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --surface-alt: #f0e8d8;
+      --ink: #2b221a;
+      --ink-muted: #66584b;
+      --border: #dfd3be;
+      --found: #8b4a1e;
+      --found-bg: #faeee4;
+      --found-border: #dfb89b;
+      --rev: #245269;
+      --rev-bg: #e8f1f6;
+      --rev-border: #adc9d9;
+      --shadow: 0 10px 30px rgba(43, 34, 26, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #ede3d1 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 20px 40px;
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: #1f1710;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      max-width: 760px;
+      margin: 0 0 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot.found { background: var(--found); }
+    .legend-dot.rev { background: var(--rev); }
+
+    /* Sticky Nav */
+    .toc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 231, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-inner::-webkit-scrollbar { display: none; }
+
+    .toc-link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .toc-link.active {
+      color: var(--surface);
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Family chronology ruler */
+    .time-ruler-wrap {
+      position: relative;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 0 20px 8px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .time-ruler-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-hist {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8d7a5f;
+    }
+
+    .chip-fam {
+      width: 2px;
+      height: 12px;
+      background: #245269;
+    }
+
+    .time-ruler-label {
+      min-width: 126px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .time-ruler-label strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-ruler-viewport {
+      height: 38px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.76);
+      box-shadow: inset 0 1px 3px rgba(43, 34, 26, 0.06);
+    }
+
+    .time-ruler-track {
+      position: absolute;
+      inset: 0 auto 0 0;
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
+      will-change: transform;
+    }
+
+    .time-ruler-tick {
+      flex: 0 0 120px;
+      height: 100%;
+      border-left: 1px solid #b8a990;
+      position: relative;
+    }
+
+    .time-ruler-tick::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 8px;
+      border-left: 1px solid #b8a990;
+    }
+
+    .time-ruler-tick.major::after { height: 14px; border-color: var(--found); }
+
+    .time-ruler-tick span {
+      position: absolute;
+      left: 4px;
+      top: 16px;
+      color: var(--ink-muted);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-ruler-needle {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      transform: translateX(-50%);
+      background: var(--found);
+      box-shadow: 0 0 0 3px rgba(139, 74, 30, 0.12);
+      pointer-events: none;
+    }
+
+    .time-ruler-needle::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid var(--found);
+    }
+
+    /* Historical events on the ruler */
+    .time-ruler-event {
+      position: absolute;
+      bottom: 4px;
+      width: 10px;
+      height: 18px;
+      margin-left: -5px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .time-ruler-event::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 2px;
+      height: 12px;
+      transform: translateX(-50%);
+      background: #8d7a5f;
+    }
+
+    .time-ruler-event::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #8d7a5f;
+    }
+
+    .time-ruler-event:hover::before,
+    .time-ruler-event:hover::after,
+    .time-ruler-event:focus-visible::before,
+    .time-ruler-event:focus-visible::after {
+      background: var(--found);
+    }
+
+    .time-ruler-event.family {
+      width: 8px;
+      margin-left: -4px;
+      height: 16px;
+      bottom: 3px;
+    }
+
+    .time-ruler-event.family::before {
+      width: 2px;
+      height: 16px;
+      background: #245269;
+    }
+
+    .time-ruler-event.family::after {
+      display: none;
+    }
+
+    .time-ruler-event.family:hover::before,
+    .time-ruler-event.family:focus-visible::before {
+      background: #3f86ad;
+      width: 3px;
+    }
+
+    .time-ruler-event:focus-visible {
+      outline: 2px solid var(--found);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .time-ruler-event.range {
+      width: auto;
+      height: 10px;
+      margin-left: 0;
+      bottom: 5px;
+    }
+
+    .time-ruler-event.range::before {
+      left: 0;
+      right: 0;
+      width: auto;
+      height: 5px;
+      bottom: 2px;
+      transform: none;
+      border-radius: 3px;
+    }
+
+    .time-ruler-event.range::after {
+      display: none;
+    }
+
+    .time-ruler-tip {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      z-index: 70;
+      max-width: 340px;
+      background: #23221d;
+      color: #f6f1e7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      display: none;
+    }
+
+    .time-ruler-tip.visible { display: block; }
+
+    .time-ruler-tip .tip-title { font-weight: 700; }
+
+    .time-ruler-tip .tip-year {
+      color: #d8c9ae;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 3px;
+    }
+
+    .time-ruler-tip .tip-note { color: #e9e0d0; }
+
+    .time-ruler-event-title {
+      display: block;
+      font-size: 10px;
+      color: var(--found);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .chapters-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    @media (min-width: 1080px) {
+      .toc-inner {
+        max-width: 1460px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(430px, 46%) minmax(0, 1fr);
+        align-items: start;
+        gap: 28px;
+      }
+      .tree-section {
+        position: sticky;
+        top: 64px;
+        height: calc(100vh - 84px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .tree-viewport {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+      }
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 68px;
+    }
+
+    .chapter-num {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      color: #1f1710;
+    }
+
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.22rem;
+      margin: 26px 0 10px;
+      color: #3a2d21;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .note {
+      background: var(--surface-alt);
+      border-left: 4px solid #b59a74;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.96rem;
+      color: #463a2e;
+    }
+
+    /* Interactive Document Links */
+    .doc-link {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.95em;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 1px 8px 2px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      vertical-align: baseline;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .doc-link::before {
+      font-size: 0.85em;
+      line-height: 1;
+    }
+
+    .doc-found {
+      background: var(--found-bg);
+      color: var(--found);
+      border: 1px solid var(--found-border);
+    }
+    .doc-found::before { content: "📜"; }
+    .doc-found:hover {
+      background: #f5dfce;
+      box-shadow: 0 2px 8px rgba(139, 74, 30, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .doc-rev {
+      background: var(--rev-bg);
+      color: var(--rev);
+      border: 1px solid var(--rev-border);
+    }
+    .doc-rev::before { content: "🗂️"; }
+    .doc-rev:hover {
+      background: #d8e8f1;
+      box-shadow: 0 2px 8px rgba(36, 82, 105, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .doc-link:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-style: italic;
+      padding-top: 8px;
+    }
+
+    /* Modal Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 16, 12, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #231d17;
+      color: #f6f1e7;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-badge {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .modal-badge.found { background: #8b4a1e; color: #fff; }
+    .modal-badge.rev { background: #245269; color: #fff; }
+
+    .modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+      color: #f6f1e7;
+    }
+
+    .modal-filename {
+      font-size: 12.5px;
+      color: #cbbba8;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f6f1e7;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .modal-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .modal-btn:disabled { opacity: 0.4; cursor: default; }
+    .modal-btn.close-btn {
+      background: rgba(200, 70, 60, 0.25);
+      border-color: rgba(255, 140, 130, 0.35);
+      font-weight: 700;
+    }
+    .modal-btn.close-btn:hover { background: rgba(200, 70, 60, 0.45); }
+
+    .modal-tabs {
+      display: none;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #1b1611;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+    }
+    .modal-tabs.visible {
+      display: flex;
+    }
+    .modal-tab {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d8cbba;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .modal-tab.active {
+      background: #f6f1e7;
+      color: #1f1710;
+      font-weight: 600;
+    }
+
+    .modal-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #120f0c;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      cursor: grab;
+    }
+    .modal-stage.dragging { cursor: grabbing; }
+
+    .modal-stage img {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      pointer-events: none;
+    }
+
+    .modal-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 16, 12, 0.78);
+      color: #d8cbba;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Visual Family Tree */
+    .tree-section {
+      padding: 28px 28px 24px;
+    }
+
+    .tree-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tree-header h2 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .tree-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tree-mode-btn, .tree-zoom-btn {
+      appearance: none;
+      background: var(--bg);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tree-mode-btn:hover, .tree-zoom-btn:hover {
+      color: var(--ink);
+      border-color: #bfa98a;
+    }
+
+    .tree-mode-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .tree-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .tree-zoom-btn {
+      padding: 5px 10px;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .tree-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .tree-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tree-ring-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2.5px solid;
+      display: inline-block;
+    }
+    .tree-ring-dot.direct { border-color: var(--found); background: var(--found-bg); }
+    .tree-ring-dot.spouse { border-color: var(--rev); background: var(--rev-bg); }
+    .tree-ring-dot.other { border-color: #9b8b7a; background: #f3ede2; }
+
+    .tree-viewport {
+      position: relative;
+      overflow: auto;
+      background: #faf7f0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      max-height: 76vh;
+      cursor: grab;
+    }
+
+    .tree-viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .tree-stage-wrap {
+      transform-origin: top left;
+      position: relative;
+    }
+
+    .tree-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .tree-person {
+      position: absolute;
+      width: 116px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: translateX(-50%);
+      transition: opacity 0.25s ease;
+    }
+
+    .tree-person.is-dimmed {
+      opacity: 0.45;
+    }
+
+    .tree-person.is-active {
+      opacity: 1;
+      z-index: 3;
+    }
+
+    .tree-person.is-active .tree-avatar {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 5px rgba(139, 74, 30, 0.24), 0 8px 20px rgba(43, 34, 26, 0.2);
+    }
+
+    .tree-person.is-hovered {
+      opacity: 1 !important;
+      z-index: 5;
+    }
+
+    .tree-person.is-hovered .tree-avatar {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 6px rgba(36, 82, 105, 0.28), 0 10px 24px rgba(43, 34, 26, 0.26);
+    }
+
+    .chapters-col strong.tree-tracked {
+      text-decoration: underline dotted rgba(139, 74, 30, 0.45);
+      text-underline-offset: 3px;
+      transition: background-color 0.15s ease;
+    }
+
+    .chapters-col strong.tree-tracked.is-tracking {
+      background: rgba(139, 74, 30, 0.12);
+      border-radius: 4px;
+    }
+
+    .tree-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      position: relative;
+      background: #fffdf8;
+      border: 2.5px solid #9b8b7a;
+      color: #4a3d31;
+      box-shadow: 0 4px 12px rgba(43, 34, 26, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tree-person.role-direct .tree-avatar {
+      border-color: var(--found);
+      background: linear-gradient(145deg, #fffaf4 0%, #f7e6d7 100%);
+      color: var(--found);
+    }
+
+    .tree-person.role-spouse .tree-avatar {
+      border-color: var(--rev);
+      background: linear-gradient(145deg, #f9fcfe 0%, #e4eff5 100%);
+      color: var(--rev);
+    }
+
+    .tree-person.has-doc {
+      cursor: pointer;
+    }
+
+    .tree-person.has-doc:hover .tree-avatar {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(43, 34, 26, 0.16);
+    }
+
+    .tree-doc-badge {
+      position: absolute;
+      right: -3px;
+      bottom: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--found);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #faf7f0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    }
+
+    .tree-name {
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .tree-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1.25;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 680px) {
+      .time-ruler-wrap { grid-template-columns: 90px minmax(0, 1fr); gap: 8px; padding: 0 12px 7px; }
+      .time-ruler-label { min-width: 0; font-size: 10px; }
+      .time-ruler-label strong { font-size: 13px; }
+      .time-ruler-viewport { height: 34px; }
+      .time-ruler-tick span { top: 14px; font-size: 9px; }
+      .chapter { padding: 22px 18px; }
+      .tree-section { padding: 18px 14px; }
+      .hero { padding: 36px 16px 28px; }
+      .modal-backdrop { padding: 8px; }
+      .modal-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Родинна хроніка • Кікова — Звягель</span>
+      <h1>Історія родини Савчук</h1>
+      <p class="hero-lead">
+        Робочий опис родового дерева за архівними документами, ревізькими казками та метричними книгами.
+        Вік у ревізіях та сповідних відомостях записували зі слів, тому похибка в 1–5 років є звичною.
+      </p>
+      <div class="hero-meta">
+        <span class="legend-pill"><span class="legend-dot found"></span> Знахідка (метричний запис)</span>
+        <span class="legend-pill"><span class="legend-dot rev"></span> Ревізька казка / сповідні відомості</span>
+        <a class="legend-pill" href="index.html" style="text-decoration:none;color:var(--found);border-color:var(--found-border);background:var(--found-bg);font-weight:600;">📖 Читати книгу «Савчуки» →</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-bar" aria-label="Навігація по розділах">
+    <div class="toc-inner">
+      <a class="toc-link" href="index.html">📖 Книга</a>
+      <a class="toc-link" href="#tree">Родове дерево</a>
+      <a class="toc-link" href="#oldest">Найстарший представник</a>
+      <a class="toc-link" href="#older">Старше покоління</a>
+      <a class="toc-link" href="#yuriy">Юрій Савчук</a>
+      <a class="toc-link" href="#konstantin">Константин Савчук</a>
+      <a class="toc-link" href="#dometiy">Дометій Савчук</a>
+      <a class="toc-link" href="#vasyliy">Гілка Василия</a>
+      <a class="toc-link" href="#aleksey">Гілка Алексея та Матрони</a>
+      <a class="toc-link" href="#daniil">Гілка Даниила</a>
+    </div>
+    <div class="time-ruler-wrap" aria-label="Часова шкала родини, 1700–2030">
+      <div class="time-ruler-label">Період розділу<strong id="timeRulerYear">—</strong></div>
+      <div class="time-ruler-viewport" id="timeRulerViewport" aria-label="Часова шкала від 1700 до 2030 року">
+        <div class="time-ruler-track" id="timeRulerTrack"></div>
+        <div class="time-ruler-needle" aria-hidden="true"></div>
+      </div>
+      <div class="time-ruler-legend" aria-hidden="true">
+        <span class="legend-chip"><span class="chip-hist"></span>історичні</span>
+        <span class="legend-chip"><span class="chip-fam"></span>сімейні</span>
+      </div>
+      <div class="time-ruler-tip" id="timeRulerTip" role="tooltip" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Візуальне родове дерево -->
+    <section class="chapter tree-section" id="tree">
+      <div class="tree-header">
+        <div>
+          <div class="chapter-num">Схема поколінь</div>
+          <h2>Родове дерево Савчуків</h2>
+        </div>
+        <div class="tree-toolbar">
+          <button type="button" class="tree-mode-btn" data-tree-mode="compact">Пряма лінія та гілки</button>
+          <button type="button" class="tree-mode-btn active" data-tree-mode="full">Повне дерево</button>
+          <div class="tree-zoom-group">
+            <button type="button" class="tree-zoom-btn" id="treeZoomOut" title="Зменшити">−</button>
+            <button type="button" class="tree-zoom-btn" id="treeZoomReset" title="Скинути масштаб">85%</button>
+            <button type="button" class="tree-zoom-btn" id="treeZoomIn" title="Збільшити">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-legend">
+        <span class="tree-legend-item"><span class="tree-ring-dot direct"></span> Пряма лінія</span>
+        <span class="tree-legend-item"><span class="tree-ring-dot spouse"></span> Подружжя</span>
+        <span class="tree-legend-item"><span class="tree-ring-dot other"></span> Брати, сестри та бічні гілки</span>
+        <span class="tree-legend-item">📜 — натисніть на медальйон, щоб відкрити документ</span>
+      </div>
+
+      <div class="tree-viewport" id="treeViewport">
+        <div class="tree-stage-wrap" id="treeStageWrap">
+          <svg class="tree-svg" id="treeSvg"></svg>
+          <div id="treeNodes"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapters-col">
+    <!-- 0. Найстарший відомий представник -->
+    <section class="chapter" id="oldest">
+      <div class="chapter-num">Витоки роду</div>
+      <h2>Найстарший відомий представник — Исай</h2>
+      <p>
+        <strong>Исай</strong> — найстарший відомий представник родини. Його названо похідним від по батькові синів — <strong>Иснови</strong>.
+        Рік народження розрахований як ймовірний і становить <strong>1732 рік або раніше</strong> — за 18 років до народження сина <strong>Григория</strong> (1750–1818).
+      </p>
+      <div class="note">
+        <strong>Історичне тло — Волинь і Звягель.</strong> До <strong>1795 року</strong> Звягель належав до Речі Посполитої (Польсько-Литовської держави). У <strong>1700–1721 роках</strong> Річ Посполита була втягнута у Велику Північну війну; у <strong>1772 році</strong> відбувся перший поділ держави, а в <strong>1793 році</strong> — другий. Звягель залишався в її складі до третього поділу <strong>1795 року</strong>, після якого перейшов до Російської імперії, отримав назву Новоград-Волинський і став адміністративним центром Волинської губернії.
+      </div>
+      <p>
+        Його сини — брати <strong>Григорий Савчук</strong> (1750–1818) та <strong>Мартин</strong>.
+        За <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізькою казкою 1816 року</button> (запис про Григорія і Мартина разом у 1-й сім’ї), Мартину було <strong>55 років</strong>, тобто він народився приблизно <strong>1761 року</strong>;
+        у <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізії 1834 року</button> зазначено, що він помер у <strong>1819 році</strong>.
+      </p>
+    </section>
+
+    <!-- 1. Старше покоління -->
+    <section class="chapter" id="older">
+      <div class="chapter-num">Розділ I</div>
+      <h2>Старше покоління</h2>
+
+      <h3>Григорий Савчук і Агафия</h3>
+      <p>
+        За <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізькою казкою 1834 року</button>, <strong>Григорий Існов</strong> і <strong>Фоким</strong> померли у <strong>1818 році</strong>, а <strong>Мартин Існов</strong> — у <strong>1819 році</strong>
+        (див. також запис: <button type="button" class="doc-link doc-found" data-doc="f1818_fokim">Фоким помер, 1818</button>).
+        Можливо, це приблизні дати, внесені під час ревізії; інша гіпотеза — що родину спіткало спільне лихо, наприклад війна чи епідемія. Наразі немає достатніх даних, щоб обрати між цими поясненнями або підтвердити саме лихо.
+      </p>
+      <p>
+        За <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізькою казкою 1816 року</button>, <strong>Григорию</strong> було <strong>66 років</strong>, <strong>Агафии</strong> — <strong>60 років</strong>, а їхньому синові <strong>Юрию</strong> — <strong>26 років</strong>. Ці віки узгоджуються з роками народження Григория (1750), Агафии (1756) та Юрия (1790). Григорий і Агафия були подружжям; Агафия померла <button type="button" class="doc-link doc-found" data-doc="f1816_11_11">11 листопада 1816 року</button>.
+      </p>
+      <p>
+        У метричній книзі за <button type="button" class="doc-link doc-found" data-doc="f1830_01_25">25 січня 1830 року</button> записано смерть <strong>Марии</strong> у віці <strong>50 років</strong>; вона померла вдовою. У записі її названо дочкою <strong>Григория Иснова</strong> (по батькові — Ісай). Це дає підстави ототожнювати її з дочкою Григория Савчука та сестрою Юрия: <strong>Мария</strong> (приблизно 1780 — 25 січня 1830). Її відсутність серед мешканців у <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізькій казці 1816 року</button> дозволяє припустити, що вона на той час жила окремо.
+      </p>
+
+      <h3>Гілка Мартина</h3>
+      <p>
+        Згідно з <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізькою казкою 1816 року</button> (1-ша сім’я), дітьми Мартина були <strong>Пилип</strong>, якому було <strong>16 років</strong> (народження приблизно 1800 року; рекрут з 13 років — з 1813 року), та <strong>Агафия</strong>, якій було <strong>10 років</strong> (народження приблизно 1806 року).
+      </p>
+      <div class="note">
+        <strong>Історична довідка (рекрут з 13 років):</strong> у Російській імперії (1705–1874) <strong>рекрутом</strong> називали особу з податного стану (селян, міщан), прийняту на примусову військову службу за повинністю. Станом на 1813 рік термін служби становив <strong>25 років</strong> (з 1793 р. замість довічної), а селянин після зарахування переходив у військовий стан. Хоча зазвичай призивали у 17–35 років, 13-річні підлітки потрапляли в рекрути через:
+        <ul>
+          <li><strong>залік за громаду або поміщика</strong> — віддача неповнолітніх чи «зайвих» хлопців за квитанціями в рахунок майбутніх наборів, щоб зберегти дорослих працівників;</li>
+          <li><strong>інститут військових кантоністів</strong> — зарахування синів солдатів у 12–15 років (музикантами, писарями, майстровими);</li>
+          <li><strong>похибку в ревізьких казках</strong> — приблизний запис віку або фіксацію року призову заднім числом.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Родина Юрія (Георгія) Савчука -->
+    <section class="chapter" id="yuriy">
+      <div class="chapter-num">Розділ II</div>
+      <h2>Родина Юрія (Георгія) Савчука</h2>
+      <p>
+        <strong>Юрий (Георгий) Григориев Савчук</strong> (1790–6 квітня 1867) був одружений із <strong>Мариною (Марией Кириловой)</strong> (1794–). За метричним записом, помер <button type="button" class="doc-link doc-found" data-doc="f1867_04_06">6 квітня 1867 року</button> від старечого виснаження, у віці 78 років, удівцем.
+      </p>
+
+      <h3>Ревізька казка 1816 року</h3>
+      <p>
+        У <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізії 1816 року</button> Юрію було <strong>26 років</strong>, Марині — <strong>22 роки</strong>. У їхньому господарстві записані діти:
+      </p>
+      <ul>
+        <li><strong>Фоким</strong> — 2 роки (народження орієнтовно 1814 року); за <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізією 1834 року</button>, помер у <button type="button" class="doc-link doc-found" data-doc="f1818_fokim">1818 році</button>.</li>
+        <li><strong>Костя (Константин)</strong> — 1 рік.</li>
+      </ul>
+
+      <h3>Ревізька казка 1834 року</h3>
+      <p>
+        У <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізії 1834 року</button> <strong>Юрій</strong> записаний живим у віці <strong>43 років</strong>. Серед дітей Юрія й Марії зазначені <strong>Фоким</strong>, <strong>Кость</strong>, <strong>Улиана</strong> (10 років), <strong>Пелагея</strong> (2 роки) та <strong>Мария</strong> (6 років). Та сама ревізія вказує, що Фоким помер у <strong>1818 році</strong>; отже, його згадку в переліку 1834 року слід розуміти разом із записом про смерть, а не як свідчення, що він був живий на той час.
+      </p>
+      <div class="note">
+        <strong>Примітка:</strong> по селу Кикова в ревізії 1834 року записані дві сім’ї Савчуків: <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">1-ша сім’я</button> — наша родина; <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="1">2-га сім’я</button> — однофамільці, родинні зв’язки з якими не підтверджені документами (ймовірно споріднені).
+      </div>
+
+      <h3>Метричні церковні книги</h3>
+      <p>За метричними записами відомі такі діти Юрія Григоровича:</p>
+      <ul>
+        <li><strong>Кость (Константин)</strong> — приблизно 1815 року народження; він фігурує в ревізіях <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">1816</button> та <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">1834</button> років, але це не метричний запис. Запису про народження немає, бо метрична книга сільської церкви за 1815 рік не збереглася.</li>
+        <li><strong>Юлиана</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1819_03_16">16 березня 1819 року</button>;</li>
+        <li><strong>Параскева</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1822_10_19">19 жовтня 1822 року</button>, померла <button type="button" class="doc-link doc-found" data-doc="f1827_03_04">4 березня 1827 року</button>;</li>
+        <li><strong>Феодосия</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1825_05_24">24 травня 1825 року</button>;</li>
+        <li><strong>Мария</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1828_06_14">14 червня 1828 року</button>; у <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізькій казці 1834 року</button> їй було 6 років;</li>
+        <li><strong>Матрона</strong> — є запис про смерть <button type="button" class="doc-link doc-found" data-doc="f1830_11_14">14 листопада 1830 року</button>; дату народження не встановлено;</li>
+        <li><strong>Пелагея</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1831_05_03">3 травня 1831 року</button>.</li>
+      </ul>
+      <div class="note">
+        <strong>Примітка:</strong> <strong>Феодосии</strong> (1825) немає в <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізії 1834 року</button>. Можливо, вона померла до ревізії, але запису про смерть поки не наведено.
+      </div>
+      <p>
+        <strong>Мария</strong>, народжена <button type="button" class="doc-link doc-found" data-doc="f1828_06_14">14 червня 1828 року</button>, — це дочка, записана в <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізькій казці 1834 року</button> у віці 6 років.
+        <strong>Матрона</strong> — інша дочка Юрія; її смерть <button type="button" class="doc-link doc-found" data-doc="f1830_11_14">14 листопада 1830 року</button> засвідчена метричним записом, тому в ревізії 1834 року її вже немає.
+      </p>
+      <p>
+      </p>
+    </section>
+
+    <!-- 3. Константин Георгиевич Савчук -->
+    <section class="chapter" id="konstantin">
+      <div class="chapter-num">Розділ III</div>
+      <h2>Константин Георгиевич Савчук і його родина</h2>
+      <p>
+        <strong>Константин Георгиевич Савчук</strong> (1815–) був сином Юрия та Марии. Він фігурує у трьох ревізіях: у <button type="button" class="doc-link doc-rev" data-doc="rev1816" data-sheet="0">ревізькій казці 1816 року</button> записаний як однорічна дитина, а також згаданий у <button type="button" class="doc-link doc-rev" data-doc="rev1834" data-sheet="0">ревізії 1834 року</button> та <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button>. Запису про його народження за 1815 рік немає, оскільки метрична книга сільської церкви за цей рік не збереглася. У <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button> він жив в одному дворі з батьком, своєю дружиною <strong>Александрой Демидовой</strong> та дітьми.
+      </p>
+
+      <h3>Сімейний зріз за <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізією 1858 року</button></h3>
+      <p>У дворі записані:</p>
+      <ul>
+        <li><strong>Юрий Григорьев Савчук</strong> — 64 роки; помер <button type="button" class="doc-link doc-found" data-doc="f1867_04_06">6 квітня 1867 року</button> у віці 78 років, удівцем; причина смерті в записі — старече виснаження.</li>
+        <li>його син <strong>Константин</strong> — 42 роки;</li>
+        <li>дружина Константина <strong>Александра Демидова</strong> — 39 років.</li>
+      </ul>
+      <p>Діти подружжя, зазначені в ревізії:</p>
+      <ul>
+        <li><strong>Васса</strong> — 6 років;</li>
+        <li><strong>Трофим</strong> — 17 років;</li>
+        <li><strong>Диометий (Дометий)</strong> — 15 років; це <strong>Дометій</strong>, народжений <button type="button" class="doc-link doc-found" data-doc="f1843_08_06">6 серпня 1843 року</button>;</li>
+        <li><strong>Стефан</strong> — помер у віці 2 років, у 1850 році;</li>
+        <li><strong>Максим</strong> — помер у віці 3 місяців, у 1851 році;</li>
+        <li><strong>Федор</strong> — 3 роки, тобто народився орієнтовно близько 1855 року;</li>
+        <li><strong>Стефан</strong> — 3 місяці.</li>
+      </ul>
+      <p>
+        Два записи про Стефана, імовірно, стосуються різних дітей з однаковим ім’ям: один помер у 1850 році, інший був немовлям на час <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button>.
+      </p>
+
+      <h3>Метричні записи та перший шлюб</h3>
+      <p>
+        Метрична книга фіксує народження <strong>Иоанна</strong> <button type="button" class="doc-link doc-found" data-doc="f1837_09_23">23 вересня 1837 року</button>. У <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button> його немає; наразі невідомо, чи він жив окремо, чи помер до ревізії.
+      </p>
+      <p>
+        Народження <strong>Трофима</strong> датоване <button type="button" class="doc-link doc-found" data-doc="f1841_04_14">14 квітня 1841 року</button>. Вік 17 років у <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button> цьому загалом відповідає.
+      </p>
+      <p>
+        Перша дружина Константина, <strong>Александра Демидова</strong>, померла <button type="button" class="doc-link doc-found" data-doc="f1861_03_30">30 березня 1861 року</button>. Джерело: <strong>ДАЖО 1/75/111, сторінка 905</strong>.
+      </p>
+
+      <h3>Другий шлюб — Татьяна Ермолаева Бакалова</h3>
+      <p>
+        Константин одружився вдруге з <strong>Татьяной Ермолаевой Бакаловой</strong> <button type="button" class="doc-link doc-found" data-doc="f1864_09_23">23 вересня 1864 року</button>. У шлюбному записі Константина названо <strong>«крестьянин-собственник»</strong> (селянин-власник). Після скасування кріпацтва 1861 року особиста свобода не означала автоматичного переходу землі у власність: колишні поміщицькі селяни спершу залишалися тимчасовозобов’язаними, а після переходу на викуп земля оформлювалася у власність, тоді як викупні платежі могли тривати десятиліттями. Ця реформа стосувалася й Звягеля та його околиць: після змін 1863 року колишніх поміщицьких селян Волинської губернії переводили на обов’язковий викуп. Отже, формулювання в записі свідчить, що на 23 вересня 1864 року Константина обліковували як селянина-власника; і, ймовірно, він уже виплачував викуп або відробляв за перехід у власність землі під власним будинком.
+      </p>
+      <p>Їхній син <strong>Юлиан</strong> народився <button type="button" class="doc-link doc-found" data-doc="f1865_06_21">21 червня 1865 року</button>.</p>
+      <p>
+        Юлиан одружився із <strong>Софией Никифоровой</strong> <button type="button" class="doc-link doc-found" data-doc="f1890_01_21">21 січня 1890 року</button>. За записом про шлюб, Юлиану було <strong>24 роки</strong>, а Софии — <strong>19 років</strong>. <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="0">Сповідні відомості 1913 року</button> записують їхню родину:
+      </p>
+      <ul>
+        <li><strong>Юлиан</strong> — 46 років;</li>
+        <li>дружина <strong>София</strong> — 45 років;</li>
+        <li>діти: <strong>Фома</strong> — 19 років, <strong>Евфросиния</strong> — 12 років, <strong>Андрей</strong> — 16 років, <strong>Йосип</strong> — 9 років, <strong>Александр</strong> — 3 роки.</li>
+      </ul>
+    </section>
+
+    <!-- 4. Дометій (Даміан) Савчук -->
+    <section class="chapter" id="dometiy">
+      <div class="chapter-num">Розділ IV</div>
+      <h2>Дометій (Даміан) Савчук і його родина</h2>
+      <p>
+        <strong>Дометій (Даміан) Константинов Савчук</strong> — син Константина Георгиевича Савчука. У схемі його народження датоване <button type="button" class="doc-link doc-found" data-doc="f1843_08_06">6 серпня 1843 року</button>.
+      </p>
+      <p>
+        Дружина Дометія — <strong>Анна Павловна</strong>; у дереві наведено рік її народження — 1842. <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="1">Сповідні відомості 1913 року</button> записують її вік як 66 років.
+      </p>
+
+      <h3>Господарство Дометія за <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="1">сповідними відомостями 1913 року</button></h3>
+      <p>В одному дворі записані:</p>
+      <ul>
+        <li><strong>Дометій Константинов Савчук</strong> — 67 років;</li>
+        <li>дружина <strong>Анна Павловна</strong> — 66 років;</li>
+        <li>син <strong>Димитрий</strong> — 28 років (народився <button type="button" class="doc-link doc-found" data-doc="f1882_10_26">26 жовтня 1882 року</button>), його дружина <strong>Феодора Алексеева</strong> — 28 років; їхні діти: <strong>Антонина</strong> — народилася <button type="button" class="doc-link doc-found" data-doc="f1905_04_29">29 квітня 1905 року</button> (у сповідних відомостях 1913 року — 7 років), <strong>Наталия</strong> — 3 роки, <strong>Мариана</strong> — 1 рік;</li>
+        <li>брат Дометія <strong>Феодор Константинов</strong> — 43 роки, його дружина <strong>Феодосия Исидорова</strong> — 44 роки;</li>
+        <li>син Феодора <strong>Михаил</strong> — 24 роки, дружина Михаила <strong>Параскевия Георгиева</strong> — 24 роки, їхня дочка <strong>Епистиния</strong> — 4 роки.</li>
+      </ul>
+      <p>
+        <strong>Феодор Константинов</strong> — та сама особа, що й <strong>Федор</strong> із <button type="button" class="doc-link doc-rev" data-doc="rev1858" data-sheet="0">ревізії 1858 року</button>, хоча вказаний у <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="1">1913 році</button> вік значно менший за очікуваний.
+      </p>
+
+      <h3>Окремі господарства синів Дометія за сповідними відомостями 1913 року</h3>
+      <p>
+        <strong>Василий</strong>, син Дометія, — 41 рік; його дружина <strong>Александра Филипова</strong> — 40 років (<button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="2">сповідні 1913, двір Василия</button>). Їхні діти: <strong>Иосиф</strong> — 17 років, <strong>Адам</strong> — 11 років, <strong>Анна</strong> — 7 років, <strong>Осип</strong> — 4 роки, <strong>Юстина</strong> — 2 роки.
+      </p>
+      <p>
+        <strong>Алексей</strong>, син Дометія, — 42 роки (народився <button type="button" class="doc-link doc-found" data-doc="f1869_03_14">14 березня 1869 року</button>); його дружина <strong>Матрона Александрова</strong> — 45 років (<button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="3">сповідні 1913, двір Алексея</button>). Їхні діти: <strong>Акилина</strong> — 7 років і <strong>Даниил</strong> — 5 років.
+      </p>
+    </section>
+
+    <!-- 5. Гілка Василия -->
+    <section class="chapter" id="vasyliy">
+      <div class="chapter-num">Розділ V</div>
+      <h2>Гілка Василия</h2>
+      <p>
+        <strong>Василий</strong> (<button type="button" class="doc-link doc-found" data-doc="f1872_04_26">26 квітня 1872</button>–) у першому шлюбі за метричним записом від <button type="button" class="doc-link doc-found" data-doc="f1892_10_25">25 жовтня 1892 року</button> одружився з <strong>Матроною Георгієвою Петруковою</strong>, а другим шлюбом був одружений з <strong>Александрой Филиповой</strong> (1871–; у схемі біля Александри зазначено «2 брак», у сповідних відомостях <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="2">1913 року</button> вона записана його дружиною). У цій родинній групі наведено дітей із віком станом на <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="2">1913 рік</button>:
+      </p>
+      <ul>
+        <li><strong>Иосиф</strong> — 17 років;</li>
+        <li><strong>Анна</strong> — 7 років;</li>
+        <li><strong>Осип</strong> — 4 роки;</li>
+        <li><strong>Адам</strong> — 11 років;</li>
+        <li><strong>Юстина</strong> — 2 роки.</li>
+      </ul>
+      <p>
+        <strong>Иосиф</strong> та <strong>Осип</strong> записані саме так в одному документі.
+      </p>
+    </section>
+
+    <!-- 6. Гілка Алексея та Матрони -->
+    <section class="chapter" id="aleksey">
+      <div class="chapter-num">Розділ VI</div>
+      <h2>Гілка Алексея та Матрони</h2>
+      <p>
+        <strong>Алексей Дометиев Савчук</strong> (народився <button type="button" class="doc-link doc-found" data-doc="f1869_03_14">14 березня 1869 року</button>) був одружений із <strong>Матроной Александровной Матвийчук</strong>. Для Матрони вказано дату народження <button type="button" class="doc-link doc-found" data-doc="f1868_11_08">8 листопада 1868 року</button> та шлюбне поєднання <button type="button" class="doc-link doc-found" data-doc="f1887_11_01">1 листопада 1887 року</button>. У схемі є примітка про шість шлюбів, укладених в один день: велика кількість вінчань та весіль 1 листопада в Україні пов'язана з церковним календарем і давніми народними традиціями, оскільки і за старим стилем у церковному календарі того часу, і за новоюліанським календарем на цю дату припадає <strong>день пам'яті святих безсрібників Косми і Даміана (Осінні Кузьминки)</strong>, які в народі вважаються покровителями шлюбу та сімейного вогнища. Дата смерті Матрони позначена як невідома або непідтверджена.
+      </p>
+      <p>Діти Олексія й Матрони:</p>
+      <ul>
+        <li><strong>Анна</strong> — померла <button type="button" class="doc-link doc-found" data-doc="f1905_08_06">6 серпня 1905 року</button> у віці 2 років; у записі причина смерті вказана як «дитяча сухотка»;</li>
+        <li><strong>Феодосия</strong> — <button type="button" class="doc-link doc-found" data-doc="f1893_05_29">29 травня 1893</button>, Кікова — 1991, США;</li>
+        <li><strong>Адам Савчук</strong> — <button type="button" class="doc-link doc-found" data-doc="f1906_06_02">2 червня 1906</button>;</li>
+        <li><strong>Акилина</strong> — імовірно народилася у 1903–1904 роках: у записах за 1905–1907 роки її не знайдено. Дата поки не підтверджена;</li>
+        <li><strong>Данил (Даниил) Алексеевич Савчук</strong> — народився <button type="button" class="doc-link doc-found" data-doc="f1909_12_20">20 грудня 1909 року</button> (за старим стилем); помер 17 червня 1977 року у Звягелі.</li>
+      </ul>
+      <div class="note">
+        <strong>Примітка:</strong> <strong>Адама</strong> (1906) немає в <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="3">сповідних відомостях 1913 року</button> в господарстві Алексея.
+      </div>
+      <p>
+        За <button type="button" class="doc-link doc-rev" data-doc="rev1913" data-sheet="3">сповідними відомостями 1913 року</button> Акилина була приблизно на два роки старша за Данила. Ймовірно, вона народилася у 1903–1904 роках, оскільки її не знайдено в записах за 1905–1907 роки; точна дата народження поки не підтверджена.
+      </p>
+    </section>
+
+    <!-- 7. Гілка Даниила Савчука -->
+    <section class="chapter" id="daniil">
+      <div class="chapter-num">Розділ VII</div>
+      <h2>Гілка Даниила Савчука</h2>
+      <p>
+        У XX столітті Новоград-Волинський неодноразово переживав зміну влади. У <strong>1917–1920 роках</strong> місто було втягнуте в революцію та боротьбу за владу; у серпні <strong>1919 року</strong> його зайняли більшовицькі війська. За Ризьким миром <strong>1921 року</strong> місто залишилося в радянській Україні й не відійшло до Польщі. У <strong>1932–1933 роках</strong> Голодомор охопив радянську Україну, зокрема регіон Звягеля. Під час Другої світової війни місто перебувало під німецькою окупацією у <strong>1941–1944 роках</strong>; у січні 1944 року тут відновилася радянська влада. З <strong>1991 року</strong> Новоград-Волинський є містом незалежної України.
+      </p>
+
+      <h3>Дата народження Даниила</h3>
+      <p>
+        За метричним записом (<strong>ДАЖО 1/77/1485</strong>), <strong>Даниил Алексеевич Савчук</strong> народився <button type="button" class="doc-link doc-found" data-doc="f1909_12_20">20 грудня 1909 року</button> за старим стилем. У пізніших документах день народження зазначено вже за новим стилем — <strong>3 січня 1910 року</strong>, з похибкою в 1 день (точний перерахунок — 2 січня 1910 року).
+      </p>
+
+      <h3>Сім’я та нащадки Данила</h3>
+      <p>
+        Дружина Данила — <strong>Анна Савчук</strong> (22 серпня 1917, Кізомис — 11 лютого 2007, у віці 89 років, Новоград-Волинський).
+      </p>
+      <p>Діти Данила та Анни:</p>
+      <ul>
+        <li><strong>Володимир Данилович Савчук</strong> — 23 лютого 1938, Херсон — 20 червня 2004 (у віці 66 років), Новоград-Волинський;</li>
+        <li><strong>Павел Савчук</strong> — 19 березня 1940, Херсон — 6 січня 2007 (у віці 66 років), Новоград-Волинський;</li>
+        <li><strong>Дмитрий Савчук</strong> — 5 вересня 1946, Херсон — 8 травня 2005 (у віці 58 років), Новоград-Волинський;</li>
+        <li><strong>Виктор Савчук</strong> — 16 травня 1949, Новоград-Волинський (живий);</li>
+        <li><strong>Галина Степанчук</strong> — 31 липня 1951, Новоград-Волинський (жива).</li>
+      </ul>
+      <h3>Сім’я та нащадки Володимира Даниловича</h3>
+      <p>
+        Дружина Володимира — <strong>Евдокия Іванівна Савчук (у дівоцтві Жернова)</strong> (15 березня 1942, Новоград-Волинський — 14 березня 2025, у віці 82 років).
+      </p>
+      <p>Діти Володимира та Евдокиї:</p>
+      <ul>
+        <li><strong>Сергій Володимирович Савчук</strong> — 25 травня 1965 (61 рік), Новоград-Волинський;</li>
+        <li><strong>Анжела Оржиховская</strong> — 1 липня 1972 (54 роки), Новоград-Волинський.</li>
+      </ul>
+      <h3>Сім’я Сергія Володимировича</h3>
+      <p>
+        Дружина Сергія Володимировича — <strong>Валентина Савчук</strong> (10 лютого 1965, Рязань — 29 січня 2016, у віці 50 років, Новоград-Волинський).
+      </p>
+      <p>Сини Сергія Володимировича та Валентини:</p>
+      <ul>
+        <li><strong>Сергій Сергійович Савчук</strong> — 4 січня 1988, Потсдам, ГДР;</li>
+        <li><strong>Роман Сергійович Савчук</strong> — 10 квітня 1994 (32 роки), Новоград-Волинський.</li>
+      </ul>
+      <div class="note">
+        <strong>Джерело:</strong> усні розповіді, записані Савчуком Сергієм Володимировичем.
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Цей текст розрізняє підтверджені родинні зв’язки та відомості, які поки залишаються робочими або неперевіреними.
+    </p>
+    </div>
+  </main>
+
+  <!-- Modal Viewer -->
+  <div class="modal-backdrop" id="docModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span class="modal-badge" id="modalBadge">Знахідка</span>
+        <div>
+          <h2 class="modal-title" id="modalTitle">Документ</h2>
+          <div class="modal-filename" id="modalFilename"></div>
+        </div>
+      </div>
+      <div class="modal-controls">
+        <button type="button" class="modal-btn" id="prevSheetBtn" title="Попередній аркуш (←)">◀</button>
+        <button type="button" class="modal-btn" id="nextSheetBtn" title="Наступний аркуш (→)">▶</button>
+        <button type="button" class="modal-btn" id="zoomOutBtn" title="Зменшити (-)">−</button>
+        <button type="button" class="modal-btn" id="zoomResetBtn" title="Скинути масштаб">100%</button>
+        <button type="button" class="modal-btn" id="zoomInBtn" title="Збільшити (+)">+</button>
+        <button type="button" class="modal-btn close-btn" id="closeModalBtn" title="Закрити (Esc)">✕ Закрити</button>
+      </div>
+    </div>
+    <div class="modal-tabs" id="modalTabs"></div>
+    <div class="modal-stage" id="modalStage">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-hint">Коліщатко миші — зум • Перетягування — рух по документу • Esc — закрити</div>
+    </div>
+  </div>
+
+  <script>
+    const DOCS = {
+      f1816_11_11: {
+        kind: "found",
+        title: "Смерть Агафии (11 листопада 1816)",
+        sheets: [{ label: "Метричний запис", path: "found/1816 ноябрь 11.png" }]
+      },
+      f1818_fokim: {
+        kind: "found",
+        title: "Запис про смерть Фокима (1818)",
+        sheets: [{ label: "Архівний запис", path: "found/1818 Фокім помер.png" }]
+      },
+      f1819_03_16: {
+        kind: "found",
+        title: "Народження Юлианы (16 березня 1819)",
+        sheets: [{ label: "Метричний запис", path: "found/1819 марта 16.png" }]
+      },
+      f1822_10_19: {
+        kind: "found",
+        title: "Народження Параскеви (19 жовтня 1822)",
+        sheets: [{ label: "Метричний запис", path: "found/1822 октября 19.png" }]
+      },
+      f1825_05_24: {
+        kind: "found",
+        title: "Народження Феодосии (24 травня 1825)",
+        sheets: [{ label: "Метричний запис", path: "found/1825 мая 24.png" }]
+      },
+      f1827_03_04: {
+        kind: "found",
+        title: "Смерть Параскеви (4 березня 1827)",
+        sheets: [{ label: "Метричний запис", path: "found/1827 марта 4.png" }]
+      },
+      f1828_06_14: {
+        kind: "found",
+        title: "Народження Марии (14 червня 1828)",
+        sheets: [{ label: "Метричний запис", path: "found/1828 июня 14.png" }]
+      },
+      f1830_01_25: {
+        kind: "found",
+        title: "Смерть Марии, дочки Григория (25 січня 1830)",
+        sheets: [{ label: "Метричний запис", path: "found/1830 января 25.png" }]
+      },
+      f1830_11_14: {
+        kind: "found",
+        title: "Смерть Матроны (14 листопада 1830)",
+        sheets: [{ label: "Метричний запис", path: "found/1830 ноября 14.png" }]
+      },
+      f1831_05_03: {
+        kind: "found",
+        title: "Народження Пелагеи (3 травня 1831)",
+        sheets: [{ label: "Метричний запис", path: "found/1831 мая 3.png" }]
+      },
+      f1837_09_23: {
+        kind: "found",
+        title: "Народження Иоанна (23 вересня 1837)",
+        sheets: [{ label: "Метричний запис", path: "found/1837 сентябрь 23.png" }]
+      },
+      f1841_04_14: {
+        kind: "found",
+        title: "Народження Трофима (14 квітня 1841)",
+        sheets: [{ label: "Метричний запис", path: "found/1841 апрель 14.png" }]
+      },
+      f1843_08_06: {
+        kind: "found",
+        title: "Народження Дометія (6 серпня 1843)",
+        sheets: [{ label: "Метричний запис", path: "found/1843 август 6 Дометій.png" }]
+      },
+      f1861_03_30: {
+        kind: "found",
+        title: "Смерть Александри Демидової (30 березня 1861)",
+        sheets: [{ label: "Метричний запис", path: "found/1861 30 березня.png" }]
+      },
+      f1864_09_23: {
+        kind: "found",
+        title: "Шлюб Константина і Татьяны Бакаловой (23 вересня 1864)",
+        sheets: [{ label: "Метричний запис", path: "found/1864 сентябрь 23.png" }]
+      },
+      f1865_06_21: {
+        kind: "found",
+        title: "Народження Юлиана (21 червня 1865)",
+        sheets: [{ label: "Метричний запис", path: "found/1865 июня 21.png" }]
+      },
+      f1867_04_06: {
+        kind: "found",
+        title: "Смерть Юрия (Георгия) Савчука (6 квітня 1867)",
+        sheets: [{ label: "Метричний запис", path: "found/1867 6 Апреля Смерть Юрія.png" }]
+      },
+      f1868_11_08: {
+        kind: "found",
+        title: "Народження Матрони (8 листопада 1868)",
+        sheets: [{ label: "Метричний запис", path: "found/1868 Матрона жена Алексея.png" }]
+      },
+      f1869_03_14: {
+        kind: "found",
+        title: "Народження Алексея Дометійовича (14 березня 1869)",
+        sheets: [{ label: "Метричний запис", path: "found/1869 марта 14 Алексей.jpg" }]
+      },
+      f1872_04_26: {
+        kind: "found",
+        title: "Василий Дометиев Савчук (26 квітня 1872)",
+        sheets: [{ label: "Метричний запис", path: "found/1872 Савчук Василий Дометиев.jpg" }]
+      },
+      f1882_10_26: {
+        kind: "found",
+        title: "Народження Димитрия Дометійовича (26 жовтня 1882)",
+        sheets: [{ label: "Метричний запис", path: "found/1882 октябрь 26 Савчук Дмитрий Деметиев.png" }]
+      },
+      f1887_11_01: {
+        kind: "found",
+        title: "Шлюб Алексея і Матрони (1 листопада 1887)",
+        sheets: [{ label: "Метричний запис", path: "found/1887 брак Алексея и Матрони.png" }]
+      },
+      f1890_01_21: {
+        kind: "found",
+        title: "Шлюб Юлиана і Софии (21 січня 1890)",
+        sheets: [{ label: "Метричний запис", path: "found/1890 январь 21.png" }]
+      },
+      f1892_10_25: {
+        kind: "found",
+        title: "Одруження Василія Дометієва і Матрони Георгієвої Петрукової (25 жовтня 1892)",
+        sheets: [{ label: "Метричний запис", path: "found/1892 октябрь 25.png" }]
+      },
+      f1893_05_29: {
+        kind: "found",
+        title: "Народження Феодосии (29 травня 1893)",
+        sheets: [{ label: "Метричний запис", path: "found/1893 мая 29 Феодосія.jpg" }]
+      },
+      f1905_04_29: {
+        kind: "found",
+        title: "Народження Антонини (29 квітня 1905)",
+        sheets: [{ label: "Метричний запис", path: "found/1905 29 квітня.png" }]
+      },
+      f1905_08_06: {
+        kind: "found",
+        title: "Смерть Анны Савчук (6 серпня 1905)",
+        sheets: [{ label: "Метричний запис", path: "found/1905 6 августа.png" }]
+      },
+      f1906_06_02: {
+        kind: "found",
+        title: "Адам Савчук (2 червня 1906)",
+        sheets: [{ label: "Метричний запис", path: "found/1906 июня 2 Адам.png" }]
+      },
+      f1909_12_20: {
+        kind: "found",
+        title: "Народження Даниила Савчука (20 грудня 1909)",
+        sheets: [{ label: "Метричний запис", path: "found/1909 20 декабря Даниил Савчук.png" }]
+      },
+      rev1816: {
+        kind: "rev",
+        title: "Ревізька казка 1816 року",
+        sheets: [
+          { label: "1-ша сім’я (Григорий, Мартин та Юрий)", path: "revision/1816 - РЕВІЗІЯ - 1 сімя.png" },
+          { label: "2-га сім’я", path: "revision/1816 - РЕВІЗІЯ - 2 сімя.png" }
+        ]
+      },
+      rev1834: {
+        kind: "rev",
+        title: "Ревізька казка 1834 року",
+        sheets: [
+          { label: "1-ша сім’я (наша родина)", path: "revision/1834 - Ревізія.png" },
+          { label: "2-га сім’я (однофамільці, ймовірно споріднені)", path: "revision/1834 - ревізія - 2 сімʼя.png" }
+        ]
+      },
+      rev1858: {
+        kind: "rev",
+        title: "Ревізька казка 1858 року — двір Юрія Савчука",
+        sheets: [
+          { label: "Юрій Савчук і родина Константина", path: "revision/1858 - Юрій Савчук.png" }
+        ]
+      },
+      rev1913: {
+        kind: "rev",
+        title: "Сповідні відомості 1913 року",
+        sheets: [
+          { label: "Іуліан Константинович", path: "revision/1913 Іуліан Константинович.png" },
+          { label: "Дементій (Дометій) Константинович", path: "revision/1913 Дементий Констрантинович.png" },
+          { label: "Василий Дометиев", path: "revision/1913 Василий Дометиев.png" },
+          { label: "Алексей Дометиев", path: "revision/1913 Алексей Даметиев.png" }
+        ]
+      }
+    };
+
+    const modal = document.getElementById("docModal");
+    const modalBadge = document.getElementById("modalBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalFilename = document.getElementById("modalFilename");
+    const modalTabs = document.getElementById("modalTabs");
+    const modalStage = document.getElementById("modalStage");
+    const modalImg = document.getElementById("modalImg");
+    const prevSheetBtn = document.getElementById("prevSheetBtn");
+    const nextSheetBtn = document.getElementById("nextSheetBtn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const zoomResetBtn = document.getElementById("zoomResetBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    let currentDoc = null;
+    let currentSheetIndex = 0;
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function applyTransform() {
+      modalImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+      zoomResetBtn.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function resetZoom() {
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      applyTransform();
+    }
+
+    function renderSheet() {
+      if (!currentDoc) return;
+      const sheet = currentDoc.sheets[currentSheetIndex];
+      modalImg.src = encodeURI(sheet.path);
+      modalImg.alt = `${currentDoc.title} — ${sheet.label}`;
+      modalFilename.textContent = sheet.path;
+
+      const multi = currentDoc.sheets.length > 1;
+      prevSheetBtn.style.display = multi ? "inline-block" : "none";
+      nextSheetBtn.style.display = multi ? "inline-block" : "none";
+      prevSheetBtn.disabled = currentSheetIndex === 0;
+      nextSheetBtn.disabled = currentSheetIndex === currentDoc.sheets.length - 1;
+
+      Array.from(modalTabs.children).forEach((tab, idx) => {
+        tab.classList.toggle("active", idx === currentSheetIndex);
+      });
+
+      resetZoom();
+    }
+
+    function openDoc(docId, sheetIdx = 0) {
+      const doc = DOCS[docId];
+      if (!doc) return;
+      currentDoc = doc;
+      currentSheetIndex = Math.max(0, Math.min(sheetIdx, doc.sheets.length - 1));
+
+      modalBadge.className = `modal-badge ${doc.kind === "found" ? "found" : "rev"}`;
+      modalBadge.textContent = doc.kind === "found" ? "Знахідка" : "Ревізія";
+      modalTitle.textContent = doc.title;
+
+      modalTabs.innerHTML = "";
+      if (doc.sheets.length > 1) {
+        modalTabs.classList.add("visible");
+        doc.sheets.forEach((sheet, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "modal-tab";
+          btn.textContent = sheet.label;
+          btn.addEventListener("click", () => {
+            currentSheetIndex = idx;
+            renderSheet();
+          });
+          modalTabs.appendChild(btn);
+        });
+      } else {
+        modalTabs.classList.remove("visible");
+      }
+
+      renderSheet();
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      modalImg.src = "";
+      currentDoc = null;
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".doc-link");
+      if (!btn) return;
+      const docId = btn.dataset.doc;
+      const sheetIdx = parseInt(btn.dataset.sheet || "0", 10);
+      openDoc(docId, sheetIdx);
+    });
+
+    prevSheetBtn.addEventListener("click", () => {
+      if (currentDoc && currentSheetIndex > 0) {
+        currentSheetIndex--;
+        renderSheet();
+      }
+    });
+
+    nextSheetBtn.addEventListener("click", () => {
+      if (currentDoc && currentSheetIndex < currentDoc.sheets.length - 1) {
+        currentSheetIndex++;
+        renderSheet();
+      }
+    });
+
+    zoomInBtn.addEventListener("click", () => {
+      scale = Math.min(6, +(scale + 0.35).toFixed(2));
+      applyTransform();
+    });
+
+    zoomOutBtn.addEventListener("click", () => {
+      scale = Math.max(0.5, +(scale - 0.35).toFixed(2));
+      if (scale === 1) { translateX = 0; translateY = 0; }
+      applyTransform();
+    });
+
+    zoomResetBtn.addEventListener("click", resetZoom);
+    closeModalBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    modalStage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      scale = Math.min(6, Math.max(0.5, +(scale + delta).toFixed(2)));
+      if (scale <= 1) { translateX = 0; translateY = 0; }
+      applyTransform();
+    }, { passive: false });
+
+    modalStage.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      isDragging = true;
+      dragStartX = e.clientX - translateX;
+      dragStartY = e.clientY - translateY;
+      modalStage.classList.add("dragging");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - dragStartX;
+      translateY = e.clientY - dragStartY;
+      applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+      modalStage.classList.remove("dragging");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowLeft" && currentDoc && currentSheetIndex > 0) {
+        currentSheetIndex--;
+        renderSheet();
+      } else if (e.key === "ArrowRight" && currentDoc && currentSheetIndex < currentDoc.sheets.length - 1) {
+        currentSheetIndex++;
+        renderSheet();
+      } else if (e.key === "+" || e.key === "=") {
+        scale = Math.min(6, +(scale + 0.35).toFixed(2));
+        applyTransform();
+      } else if (e.key === "-") {
+        scale = Math.max(0.5, +(scale - 0.35).toFixed(2));
+        applyTransform();
+      }
+    });
+
+    // ========================
+    // Visual Family Tree
+    // ========================
+    const TREE_DATA_FULL = {
+      name: "Исай",
+      initials: "И",
+      sub: "1732 або раніше",
+      role: "direct",
+      children: [
+        {
+          name: "Григорий Савчук",
+          initials: "ГС",
+          sub: "1750–1818",
+          role: "direct",
+          spouses: [
+            { name: "Агафия", initials: "А", sub: "1756–1816", role: "spouse", doc: "f1816_11_11" }
+          ],
+          children: [
+            { id: "Мария (Григ.)", name: "Мария", initials: "М", sub: "бл. 1780–1830", role: "other", doc: "f1830_01_25" },
+            {
+              name: "Юрий (Георгий)",
+              initials: "ЮС",
+              sub: "1790–1867",
+              role: "direct",
+              doc: "f1867_04_06",
+              spouses: [
+                { name: "Марина (Мария)", initials: "МК", sub: "1794–", role: "spouse" }
+              ],
+              children: [
+                { name: "Фоким", initials: "Ф", sub: "1814–1818", role: "other", doc: "f1818_fokim" },
+                {
+                  name: "Кость (Константин)",
+                  initials: "КС",
+                  sub: "1815–",
+                  role: "direct",
+                  spouses: [
+                    { name: "Александра Демидова", initials: "АД", sub: "бл. 1819–1861", role: "spouse", doc: "f1861_03_30" },
+                    { name: "Татьяна Бакалова", initials: "ТБ", sub: "шлюб 1864", role: "spouse", doc: "f1864_09_23" }
+                  ],
+                  children: [
+                    { name: "Иоанн", initials: "И", sub: "1837–", role: "other", doc: "f1837_09_23" },
+                    { name: "Трофим", initials: "Т", sub: "1841–", role: "other", doc: "f1841_04_14" },
+                    {
+                      name: "Дометій (Даміан)",
+                      initials: "ДС",
+                      sub: "1843–",
+                      role: "direct",
+                      doc: "f1843_08_06",
+                      spouses: [
+                        { name: "Анна Павловна", initials: "АП", sub: "1842–", role: "spouse" }
+                      ],
+                      children: [
+                        {
+                          name: "Алексей",
+                          initials: "АС",
+                          sub: "1869–",
+                          role: "direct",
+                          doc: "f1869_03_14",
+                          spouses: [
+                            { name: "Матрона Матвийчук", initials: "ММ", sub: "1868–", role: "spouse", doc: "f1887_11_01" }
+                          ],
+                          children: [
+                            { id: "Феодосия (Алекс.)", name: "Феодосия", initials: "Ф", sub: "1893–1991", role: "other", doc: "f1893_05_29" },
+                            { id: "Анна (Алекс.)", name: "Анна", initials: "А", sub: "ум. 1905, 2 роки", role: "other", doc: "f1905_08_06" },
+                            { name: "Акилина", initials: "А", sub: "йм. 1903–1904", role: "other" },
+                            { id: "Адам (Алекс.)", name: "Адам", initials: "А", sub: "1906–", role: "other", doc: "f1906_06_02" },
+                            {
+                              name: "Даниил",
+                              initials: "ДС",
+                              sub: "1909–1977",
+                              role: "direct",
+                              doc: "f1909_12_20",
+                              spouses: [
+                                { name: "Анна Савчук", initials: "АС", sub: "1917–2007", role: "spouse" }
+                              ],
+                              children: [
+                                {
+                                  name: "Володимир",
+                                  initials: "ВС",
+                                  sub: "1938–2004",
+                                  role: "direct",
+                                  spouses: [
+                                    { id: "Евдокия Савчук", name: "Евдокия Ів. (Жернова)", initials: "ЕЖ", sub: "1942–2025", role: "spouse" }
+                                  ],
+                                  children: [
+                                    {
+                                      name: "Сергій Вол.",
+                                      initials: "СС",
+                                      sub: "1965–",
+                                      role: "direct",
+                                      spouses: [
+                                        { name: "Валентина Савчук", initials: "ВС", sub: "1965–2016", role: "spouse" }
+                                      ],
+                                      children: [
+                                        { name: "Сергій С.", initials: "СС", sub: "1988–", role: "direct" },
+                                        { name: "Роман С.", initials: "РС", sub: "1994–", role: "other" }
+                                      ]
+                                    },
+                                    { name: "Анжела Оржиховская", initials: "АО", sub: "1972–", role: "other" }
+                                  ]
+                                },
+                                { name: "Павел", initials: "ПС", sub: "1940–2007", role: "other" },
+                                { id: "Дмитрий (Дан.)", name: "Дмитрий", initials: "ДС", sub: "1946–2005", role: "other" },
+                                { name: "Виктор", initials: "ВС", sub: "1949–", role: "other" },
+                                { name: "Галина Степанчук", initials: "ГС", sub: "1951–", role: "other" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          name: "Василий",
+                          initials: "ВС",
+                          sub: "1872–",
+                          role: "other",
+                          doc: "f1872_04_26",
+                          spouses: [
+                            { name: "Матрона Петрукова", initials: "МП", sub: "шлюб 1892", role: "spouse", doc: "f1892_10_25" },
+                            { name: "Александра Филипова", initials: "АФ", sub: "1871–", role: "spouse" }
+                          ],
+                          children: [
+                            { name: "Иосиф", initials: "И", sub: "бл. 1896", role: "other" },
+                            { id: "Адам (Вас.)", name: "Адам", initials: "А", sub: "бл. 1902", role: "other" },
+                            { id: "Анна (Вас.)", name: "Анна", initials: "А", sub: "бл. 1906", role: "other" },
+                            { name: "Осип", initials: "О", sub: "бл. 1909", role: "other" },
+                            { name: "Юстина", initials: "Ю", sub: "бл. 1911", role: "other" }
+                          ]
+                        },
+                        {
+                          name: "Димитрий",
+                          initials: "ДС",
+                          sub: "1882–",
+                          role: "other",
+                          doc: "f1882_10_26",
+                          spouses: [
+                            { name: "Феодора Алексеева", initials: "ФА", sub: "бл. 1885", role: "spouse" }
+                          ],
+                          children: [
+                            { name: "Антонина", initials: "А", sub: "1905–", role: "other", doc: "f1905_04_29" },
+                            { name: "Наталия", initials: "Н", sub: "бл. 1910", role: "other" },
+                            { name: "Мариана", initials: "М", sub: "бл. 1912", role: "other" }
+                          ]
+                        }
+                      ]
+                    },
+                    { id: "Стефан (1850)", name: "Стефан", initials: "С", sub: "† 1850", role: "other" },
+                    { name: "Максим", initials: "М", sub: "† 1851", role: "other" },
+                    { name: "Васса", initials: "В", sub: "бл. 1852", role: "other" },
+                    {
+                      name: "Феодор",
+                      initials: "ФС",
+                      sub: "бл. 1855",
+                      role: "other",
+                      spouses: [
+                        { name: "Феодосия Исидорова", initials: "ФИ", sub: "бл. 1869", role: "spouse" }
+                      ],
+                      children: [
+                        {
+                          name: "Михаил",
+                          initials: "МС",
+                          sub: "бл. 1889",
+                          role: "other",
+                          spouses: [{ name: "Параскевия", initials: "П", sub: "бл. 1889", role: "spouse" }],
+                          children: [{ name: "Епистиния", initials: "Е", sub: "бл. 1909", role: "other" }]
+                        }
+                      ]
+                    },
+                    { id: "Стефан (1858)", name: "Стефан", initials: "С", sub: "бл. 1858", role: "other" },
+                    {
+                      name: "Юлиан",
+                      initials: "ЮС",
+                      sub: "1865–",
+                      role: "other",
+                      doc: "f1865_06_21",
+                      spouses: [
+                        { name: "София Никифорова", initials: "СН", sub: "шлюб 1890", role: "spouse", doc: "f1890_01_21" }
+                      ],
+                      children: [
+                        { name: "Фома", initials: "Ф", sub: "бл. 1894", role: "other" },
+                        { name: "Андрей", initials: "А", sub: "бл. 1897", role: "other" },
+                        { name: "Евфросиния", initials: "Е", sub: "бл. 1901", role: "other" },
+                        { name: "Йосип", initials: "Й", sub: "бл. 1904", role: "other" },
+                        { name: "Александр", initials: "А", sub: "бл. 1910", role: "other" }
+                      ]
+                    }
+                  ]
+                },
+                { name: "Юлиана", initials: "Ю", sub: "1819–", role: "other", doc: "f1819_03_16" },
+                { name: "Параскева", initials: "П", sub: "1822–1827", role: "other", doc: "f1822_10_19" },
+                { id: "Феодосия (Юр.)", name: "Феодосия", initials: "Ф", sub: "1825–", role: "other", doc: "f1825_05_24" },
+                { id: "Мария (Юр.)", name: "Мария", initials: "М", sub: "1828–", role: "other", doc: "f1828_06_14" },
+                { name: "Матрона", initials: "М", sub: "† 1830", role: "other", doc: "f1830_11_14" },
+                { name: "Пелагея", initials: "П", sub: "1831–", role: "other", doc: "f1831_05_03" }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Мартин",
+          initials: "МС",
+          sub: "1761–1819",
+          role: "other",
+          children: [
+            { name: "Пилип", initials: "П", sub: "бл. 1800", role: "other" },
+            { id: "Агафия (Март.)", name: "Агафия", initials: "А", sub: "бл. 1806", role: "other" }
+          ]
+        }
+      ]
+    };
+
+    const TREE_DATA_COMPACT = {
+      name: "Исай",
+      initials: "И",
+      sub: "1732 або раніше",
+      role: "direct",
+      children: [
+        {
+          name: "Григорий Савчук",
+          initials: "ГС",
+          sub: "1750–1818",
+          role: "direct",
+          spouses: [
+            { name: "Агафия", initials: "А", sub: "1756–1816", role: "spouse", doc: "f1816_11_11" }
+          ],
+          children: [
+            { id: "Мария (Григ.)", name: "Мария", initials: "М", sub: "бл. 1780–1830", role: "other", doc: "f1830_01_25" },
+            {
+              name: "Юрий (Георгий)",
+              initials: "ЮС",
+              sub: "1790–1867",
+              role: "direct",
+              doc: "f1867_04_06",
+              spouses: [
+                { name: "Марина (Мария)", initials: "МК", sub: "1794–", role: "spouse" }
+              ],
+              children: [
+                { name: "Фоким", initials: "Ф", sub: "1814–1818", role: "other", doc: "f1818_fokim" },
+                {
+                  name: "Кость (Константин)",
+                  initials: "КС",
+                  sub: "1815–",
+                  role: "direct",
+                  spouses: [
+                    { name: "Александра Демидова", initials: "АД", sub: "бл. 1819–1861", role: "spouse", doc: "f1861_03_30" },
+                    { name: "Татьяна Бакалова", initials: "ТБ", sub: "шлюб 1864", role: "spouse", doc: "f1864_09_23" }
+                  ],
+                  children: [
+                    {
+                      name: "Дометій (Даміан)",
+                      initials: "ДС",
+                      sub: "1843–",
+                      role: "direct",
+                      doc: "f1843_08_06",
+                      spouses: [
+                        { name: "Анна Павловна", initials: "АП", sub: "1842–", role: "spouse" }
+                      ],
+                      children: [
+                        {
+                          name: "Алексей",
+                          initials: "АС",
+                          sub: "1869–",
+                          role: "direct",
+                          doc: "f1869_03_14",
+                          spouses: [
+                            { name: "Матрона Матвийчук", initials: "ММ", sub: "1868–", role: "spouse", doc: "f1887_11_01" }
+                          ],
+                          children: [
+                            { id: "Феодосия (Алекс.)", name: "Феодосия", initials: "Ф", sub: "1893–1991", role: "other", doc: "f1893_05_29" },
+                            { id: "Анна (Алекс.)", name: "Анна", initials: "А", sub: "ум. 1905, 2 роки", role: "other", doc: "f1905_08_06" },
+                            { name: "Акилина", initials: "А", sub: "йм. 1903–1904", role: "other" },
+                            { id: "Адам (Алекс.)", name: "Адам", initials: "А", sub: "1906–", role: "other", doc: "f1906_06_02" },
+                            {
+                              name: "Даниил",
+                              initials: "ДС",
+                              sub: "1909–1977",
+                              role: "direct",
+                              doc: "f1909_12_20",
+                              spouses: [
+                                { name: "Анна Савчук", initials: "АС", sub: "1917–2007", role: "spouse" }
+                              ],
+                              children: [
+                                {
+                                  name: "Володимир",
+                                  initials: "ВС",
+                                  sub: "1938–2004",
+                                  role: "direct",
+                                  spouses: [
+                                    { id: "Евдокия Савчук", name: "Евдокия Ів. (Жернова)", initials: "ЕЖ", sub: "1942–2025", role: "spouse" }
+                                  ],
+                                  children: [
+                                    {
+                                      name: "Сергій Вол.",
+                                      initials: "СС",
+                                      sub: "1965–",
+                                      role: "direct",
+                                      spouses: [
+                                        { name: "Валентина Савчук", initials: "ВС", sub: "1965–2016", role: "spouse" }
+                                      ],
+                                      children: [
+                                        { name: "Сергій С.", initials: "СС", sub: "1988–", role: "direct" },
+                                        { name: "Роман С.", initials: "РС", sub: "1994–", role: "other" }
+                                      ]
+                                    },
+                                    { name: "Анжела Оржиховская", initials: "АО", sub: "1972–", role: "other" }
+                                  ]
+                                },
+                                { name: "Павел", initials: "ПС", sub: "1940–2007", role: "other" },
+                                { id: "Дмитрий (Дан.)", name: "Дмитрий", initials: "ДС", sub: "1946–2005", role: "other" },
+                                { name: "Виктор", initials: "ВС", sub: "1949–", role: "other" },
+                                { name: "Галина Степанчук", initials: "ГС", sub: "1951–", role: "other" }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          name: "Василий",
+                          initials: "ВС",
+                          sub: "1872–",
+                          role: "other",
+                          doc: "f1872_04_26",
+                          spouses: [
+                            { name: "Матрона Петрукова", initials: "МП", sub: "шлюб 1892", role: "spouse", doc: "f1892_10_25" }
+                          ]
+                        },
+                        {
+                          name: "Димитрий",
+                          initials: "ДС",
+                          sub: "1882–",
+                          role: "other",
+                          doc: "f1882_10_26"
+                        }
+                      ]
+                    },
+                    {
+                      name: "Юлиан",
+                      initials: "ЮС",
+                      sub: "1865–",
+                      role: "other",
+                      doc: "f1865_06_21",
+                      spouses: [
+                        { name: "София Никифорова", initials: "СН", sub: "шлюб 1890", role: "spouse", doc: "f1890_01_21" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          name: "Мартин",
+          initials: "МС",
+          sub: "1761–1819",
+          role: "other"
+        }
+      ]
+    };
+
+    const treeViewport = document.getElementById("treeViewport");
+    const treeStageWrap = document.getElementById("treeStageWrap");
+    const treeSvg = document.getElementById("treeSvg");
+    const treeNodes = document.getElementById("treeNodes");
+    const treeModeBtns = document.querySelectorAll(".tree-mode-btn");
+    const treeZoomIn = document.getElementById("treeZoomIn");
+    const treeZoomOut = document.getElementById("treeZoomOut");
+    const treeZoomReset = document.getElementById("treeZoomReset");
+
+    let treeMode = "full";
+    let treeScale = 0.85;
+
+    function layoutTree(root) {
+      const PERSON_W = 114;
+      const SPOUSE_GAP = 16;
+      const SIBLING_GAP = 22;
+      const LEVEL_H = 158;
+      const AVATAR_R = 31;
+
+      function measure(node) {
+        const spouseCount = (node.spouses || []).length;
+        const unitW = PERSON_W * (1 + spouseCount) + SPOUSE_GAP * spouseCount;
+        let childrenW = 0;
+        if (node.children && node.children.length > 0) {
+          node.children.forEach((c, i) => {
+            measure(c);
+            childrenW += c._subW + (i > 0 ? SIBLING_GAP : 0);
+          });
+        }
+        node._unitW = unitW;
+        node._subW = Math.max(unitW, childrenW);
+      }
+
+      const placedPeople = [];
+      const edges = [];
+
+      function place(node, leftX, depth) {
+        const y = 24 + depth * LEVEL_H;
+        const spouseCount = (node.spouses || []).length;
+        let childrenCenter = leftX + node._subW / 2;
+
+        if (node.children && node.children.length > 0) {
+          let totalCW = 0;
+          node.children.forEach((c, i) => {
+            totalCW += c._subW + (i > 0 ? SIBLING_GAP : 0);
+          });
+          let cx = leftX + (node._subW - totalCW) / 2;
+          const childCenters = [];
+          node.children.forEach((c) => {
+            const cCenter = place(c, cx, depth + 1);
+            childCenters.push(cCenter);
+            cx += c._subW + SIBLING_GAP;
+          });
+          childrenCenter = (childCenters[0] + childCenters[childCenters.length - 1]) / 2;
+        }
+
+        const unitLeft = childrenCenter - node._unitW / 2;
+        const mainX = unitLeft + PERSON_W / 2;
+
+        placedPeople.push({
+          ...node,
+          x: mainX,
+          y
+        });
+
+        let anchorX = mainX;
+        if (spouseCount > 0) {
+          let prevX = mainX;
+          node.spouses.forEach((sp, idx) => {
+            const spX = mainX + (idx + 1) * (PERSON_W + SPOUSE_GAP);
+            placedPeople.push({
+              ...sp,
+              x: spX,
+              y
+            });
+            edges.push({
+              type: idx === 0 ? "marriage" : "marriage2",
+              x1: prevX + AVATAR_R,
+              x2: spX - AVATAR_R,
+              y: y + AVATAR_R
+            });
+            prevX = spX;
+          });
+          anchorX = (mainX + mainX + PERSON_W + SPOUSE_GAP) / 2;
+        }
+
+        if (node.children && node.children.length > 0) {
+          const parentBottomY = y + AVATAR_R;
+          const railY = y + LEVEL_H - 34;
+          const firstChildX = node.children[0]._anchorX;
+          const lastChildX = node.children[node.children.length - 1]._anchorX;
+
+          // Vertical stem from parent/marriage bar down to rail
+          edges.push({
+            type: "stem",
+            x1: anchorX,
+            y1: spouseCount > 0 ? parentBottomY : y + 106,
+            x2: anchorX,
+            y2: railY
+          });
+
+          if (node.children.length > 1) {
+            edges.push({
+              type: "rail",
+              x1: Math.min(anchorX, firstChildX),
+              x2: Math.max(anchorX, lastChildX),
+              y: railY
+            });
+          } else if (Math.abs(anchorX - firstChildX) > 1) {
+            edges.push({
+              type: "rail",
+              x1: Math.min(anchorX, firstChildX),
+              x2: Math.max(anchorX, firstChildX),
+              y: railY
+            });
+          }
+
+          node.children.forEach((c) => {
+            edges.push({
+              type: "drop",
+              x: c._anchorX,
+              y1: railY,
+              y2: (depth + 1) * LEVEL_H + 24
+            });
+          });
+        }
+
+        node._anchorX = mainX;
+        return mainX;
+      }
+
+      measure(root);
+      place(root, 24, 0);
+
+      let maxX = 0;
+      let maxY = 0;
+      placedPeople.forEach((p) => {
+        if (p.x + PERSON_W / 2 > maxX) maxX = p.x + PERSON_W / 2;
+        if (p.y + 125 > maxY) maxY = p.y + 125;
+      });
+
+      return {
+        width: maxX + 30,
+        height: maxY + 20,
+        people: placedPeople,
+        edges
+      };
+    }
+
+    const SECTION_TARGETS = {
+      oldest: ["Исай", "Григорий Савчук", "Мартин"],
+      older: ["Григорий Савчук", "Агафия", "Мария (Григ.)", "Мартин", "Пилип", "Агафия (Март.)"],
+      yuriy: ["Юрий (Георгий)", "Марина (Мария)", "Фоким", "Юлиана", "Параскева", "Феодосия (Юр.)", "Мария (Юр.)", "Матрона", "Пелагея"],
+      konstantin: ["Кость (Константин)", "Александра Демидова", "Татьяна Бакалова", "Иоанн", "Трофим", "Стефан (1850)", "Стефан (1858)", "Феодор", "Юлиан", "София Никифорова"],
+      dometiy: ["Дометій (Даміан)", "Анна Павловна", "Димитрий", "Феодора Алексеева"],
+      vasyliy: ["Василий", "Матрона Петрукова", "Александра Филипова", "Иосиф", "Адам (Вас.)", "Анна (Вас.)", "Осип", "Юстина"],
+      aleksey: ["Алексей", "Матрона Матвийчук", "Феодосия (Алекс.)", "Анна (Алекс.)", "Акилина", "Адам (Алекс.)", "Даниил"],
+      daniil: ["Даниил", "Анна Савчук", "Володимир", "Евдокия Савчук", "Павел", "Дмитрий (Дан.)", "Виктор", "Галина Степанчук", "Сергій Вол.", "Валентина Савчук", "Анжела Оржиховская", "Роман С.", "Сергій С."]
+    };
+
+    const CHAPTER_AVERAGE_YEARS = {
+      oldest: 1745,
+      older: 1785,
+      yuriy: 1821,
+      konstantin: 1851,
+      dometiy: 1883,
+      vasyliy: 1898,
+      aleksey: 1903,
+      daniil: 1961
+    };
+    const timeRulerViewport = document.getElementById("timeRulerViewport");
+    const timeRulerTrack = document.getElementById("timeRulerTrack");
+    const timeRulerYear = document.getElementById("timeRulerYear");
+    const TIME_RULER_START = 1700;
+    const TIME_RULER_END = 2030;
+    const TIME_RULER_PX_PER_YEAR = 12;
+
+    for (let year = TIME_RULER_START; year <= TIME_RULER_END; year += 10) {
+      const tick = document.createElement("div");
+      tick.className = `time-ruler-tick${year % 50 === 0 ? " major" : ""}`;
+      tick.setAttribute("aria-hidden", "true");
+      const label = document.createElement("span");
+      label.textContent = String(year);
+      tick.appendChild(label);
+      timeRulerTrack.appendChild(tick);
+    }
+
+    // Історичні події Звягеля та родинної історії на шкалі
+    const HISTORICAL_EVENTS = [
+      { start: 1700, end: 1721, yearLabel: "1700–1721", title: "Велика Північна війна", note: "Річ Посполита була втягнута у війну; Звягель тоді ще належав до неї." },
+      { start: 1772, title: "Перший поділ Речі Посполитої", note: "Почався поділ держави; Звягель залишився в її складі." },
+      { start: 1793, title: "Другий поділ Речі Посполитої", note: "Держава втратила нові території; Звягель іще залишався в її складі." },
+      { start: 1795, title: "Третій поділ Речі Посполитої", note: "Звягель перейшов до Російської імперії, отримав назву Новоград-Волинський і став адміністративним центром Волинської губернії." },
+      { start: 1861, title: "Скасування кріпацтва в Російській імперії", note: "Реформа поширилася на селян Звягеля та околиць; особиста свобода не означала автоматичного набуття землі у власність." },
+      { start: 1863, end: 1864, yearLabel: "1863–1864", title: "Правобережна реформа викупу землі", note: "Колишніх поміщицьких селян Волинської губернії переводили на обов'язковий викуп. Це контекст статусу Константина як «крестьянина-собственника» у шлюбному записі 1864 року." },
+      { start: 1917, end: 1920, yearLabel: "1917–1920", title: "Революція та боротьба за владу", note: "Події безпосередньо зачепили місто; у серпні 1919 року його зайняли більшовицькі війська." },
+      { start: 1921, title: "Ризький мир і встановлення кордону", note: "Звягель залишився в радянській Україні й не відійшов до Польщі." },
+      { start: 1932, end: 1933, yearLabel: "1932–1933", title: "Голодомор", note: "Голод охопив радянську Україну, зокрема регіон Звягеля." },
+      { start: 1941, end: 1944, yearLabel: "1941–1944", title: "Німецька окупація", note: "Новоград-Волинський перебував під німецькою окупацією під час Другої світової війни." },
+      { start: 1944, yearLabel: "січень 1944", title: "Повернення радянської влади", note: "У місті відновилася радянська влада." },
+      { start: 1991, title: "Відновлення незалежності України", note: "Новоград-Волинський став містом незалежної України." }
+    ];
+
+    function yearToX(year) {
+      return (year - TIME_RULER_START) * TIME_RULER_PX_PER_YEAR;
+    }
+
+    const timeRulerTip = document.getElementById("timeRulerTip");
+
+    function showEventTip(ev, marker) {
+      timeRulerTip.innerHTML =
+        `<div class="tip-title">${ev.when || ev.yearLabel || ev.start} — ${ev.title}</div>` +
+        `<div class="tip-note">${ev.note}</div>`;
+      timeRulerTip.classList.add("visible");
+      const wrapRect = document.querySelector(".time-ruler-wrap").getBoundingClientRect();
+      const markerRect = marker.getBoundingClientRect();
+      const centerX = markerRect.left + markerRect.width / 2;
+      const tipWidth = timeRulerTip.offsetWidth;
+      let left = centerX - tipWidth / 2;
+      left = Math.max(wrapRect.left + 8, Math.min(left, wrapRect.right - tipWidth - 8));
+      timeRulerTip.style.left = `${left - wrapRect.left}px`;
+    }
+
+    function hideEventTip() {
+      timeRulerTip.classList.remove("visible");
+    }
+
+    HISTORICAL_EVENTS.forEach((ev) => {
+      const isRange = typeof ev.end === "number" && ev.end > ev.start;
+      const marker = document.createElement("button");
+      marker.type = "button";
+      marker.className = `time-ruler-event${isRange ? " range" : ""}`;
+      marker.style.left = `${yearToX(ev.start)}px`;
+      if (isRange) {
+        marker.style.width = `${(ev.end - ev.start) * TIME_RULER_PX_PER_YEAR}px`;
+      }
+      marker.setAttribute("aria-label", `${ev.yearLabel || ev.start}: ${ev.title}`);
+      marker.addEventListener("mouseenter", () => showEventTip(ev, marker));
+      marker.addEventListener("mouseleave", hideEventTip);
+      marker.addEventListener("focus", () => showEventTip(ev, marker));
+      marker.addEventListener("blur", hideEventTip);
+      marker.addEventListener("click", () => {
+        updateTimeRulerByYear(ev.start);
+        showEventTip(ev, marker);
+        setTimeout(() => showEventTip(ev, marker), 750);
+      });
+      timeRulerTrack.appendChild(marker);
+    });
+
+    // Сімейні події — народження, шлюби, смерті з метричних та ревізьких книжок
+    const FAMILY_EVENTS = [
+      { year: 1732, when: "1732 (ймовірно)", label: "Ймовірне народження Ісая", note: "Розрахунок: за 18 років до народження сина Григорія (1750)" },
+      { year: 1750, when: "1750", label: "Народження Григорія", note: "Син Ісая (1750–1818)" },
+      { year: 1761, when: "бл. 1761", label: "Народження Мартина", note: "Син Ісая; 55 років за ревізькою казкою 1816 (бл. 1761–1819)" },
+      { year: 1816, month: 11, day: 11, when: "11.11.1816", label: "Смерть Агафії", note: "Метричний запис" },
+      { year: 1818, when: "1818", label: "Смерть Фокіма", note: "Ревізька казка 1834" },
+      { year: 1819, month: 3, day: 16, when: "16.03.1819", label: "Народження Юліани", note: "Метричний запис" },
+      { year: 1822, month: 10, day: 19, when: "19.10.1822", label: "Народження Параскеви", note: "Метричний запис" },
+      { year: 1825, month: 5, day: 24, when: "24.05.1825", label: "Народження Феодосії", note: "Метричний запис" },
+      { year: 1827, month: 3, day: 4, when: "04.03.1827", label: "Смерть Параскеви", note: "Метричний запис" },
+      { year: 1830, month: 1, day: 25, when: "25.01.1830", label: "Смерть Марії, дочки Григорія", note: "Метричний запис" },
+      { year: 1830, month: 11, day: 14, when: "14.11.1830", label: "Смерть Матрони", note: "Метричний запис" },
+      { year: 1831, month: 5, day: 3, when: "03.05.1831", label: "Народження Пелагеї", note: "Метричний запис" },
+      { year: 1837, month: 9, day: 23, when: "23.09.1837", label: "Народження Іоанна", note: "Метричний запис" },
+      { year: 1841, month: 4, day: 14, when: "14.04.1841", label: "Народження Трофима", note: "Метричний запис" },
+      { year: 1843, month: 8, day: 6, when: "06.08.1843", label: "Народження Дометія", note: "Метричний запис" },
+      { year: 1861, month: 3, day: 30, when: "30.03.1861", label: "Смерть Олександри Демидової", note: "Метричний запис" },
+      { year: 1864, month: 9, day: 23, when: "23.09.1864", label: "Шлюб Константина і Тетяни Бакалової", note: "Метричний запис" },
+      { year: 1865, month: 6, day: 21, when: "21.06.1865", label: "Народження Юліана", note: "Метричний запис" },
+      { year: 1867, month: 4, day: 6, when: "06.04.1867", label: "Смерть Юрія (Георгія) Савчука", note: "Метричний запис" },
+      { year: 1868, month: 11, day: 8, when: "08.11.1868", label: "Народження Матрони (дочки Олексія)", note: "Метричний запис" },
+      { year: 1869, month: 3, day: 14, when: "14.03.1869", label: "Народження Олексія Дометійовича", note: "Метричний запис" },
+      { year: 1872, month: 4, day: 26, when: "26.04.1872", label: "Народження Василія Дометієва", note: "Метричний запис" },
+      { year: 1882, month: 10, day: 26, when: "26.10.1882", label: "Народження Дмитра Дометійовича", note: "Метричний запис" },
+      { year: 1887, month: 11, day: 1, when: "01.11.1887", label: "Шлюб Олексія і Матрони", note: "Метричний запис" },
+      { year: 1890, month: 1, day: 21, when: "21.01.1890", label: "Шлюб Юліана і Сології", note: "Метричний запис" },
+      { year: 1892, month: 10, day: 25, when: "25.10.1892", label: "Шлюб Василія і Матрони Петрукової", note: "Метричний запис" },
+      { year: 1893, month: 5, day: 29, when: "29.05.1893", label: "Народження Феодосії (дочки Олексія)", note: "Метричний запис" },
+      { year: 1905, month: 4, day: 29, when: "29.04.1905", label: "Народження Антоніни", note: "Метричний запис" },
+      { year: 1905, month: 8, day: 6, when: "06.08.1905", label: "Смерть Анни Савчук (2 роки)", note: "Метричний запис" },
+      { year: 1906, month: 6, day: 2, when: "02.06.1906", label: "Народження Адама Савчука", note: "Метричний запис" },
+      { year: 1909, month: 12, day: 20, when: "20.12.1909", label: "Народження Данила Савчука", note: "Метричний запис (ст. ст.)" },
+      { year: 1917, month: 8, day: 22, when: "22.08.1917", label: "Народження Анни Савчук", note: "Кізомис" },
+      { year: 1938, month: 2, day: 23, when: "23.02.1938", label: "Народження Володимира", note: "Херсон" },
+      { year: 1940, month: 3, day: 19, when: "19.03.1940", label: "Народження Павла", note: "Херсон" },
+      { year: 1942, month: 3, day: 15, when: "15.03.1942", label: "Народження Евдокії", note: "Новоград-Волинський" },
+      { year: 1946, month: 9, day: 5, when: "05.09.1946", label: "Народження Дмитра", note: "Херсон" },
+      { year: 1949, month: 5, day: 16, when: "16.05.1949", label: "Народження Віктора", note: "Новоград-Волинський" },
+      { year: 1951, month: 7, day: 31, when: "31.07.1951", label: "Народження Галини Степанчук", note: "Новоград-Волинський" },
+      { year: 1965, month: 2, day: 10, when: "10.02.1965", label: "Народження Валентини", note: "Рязань" },
+      { year: 1965, month: 5, day: 25, when: "25.05.1965", label: "Народження Сергія Володимировича", note: "Новоград-Волинський" },
+      { year: 1972, month: 7, day: 1, when: "01.07.1972", label: "Народження Анжели", note: "Новоград-Волинський" },
+      { year: 1977, month: 6, day: 17, when: "17.06.1977", label: "Смерть Данила Савчука", note: "Звягель" },
+      { year: 1988, month: 1, day: 4, when: "04.01.1988", label: "Народження Сергія Сергійовича", note: "Потсдам, ГДР" },
+      { year: 1994, month: 4, day: 10, when: "10.04.1994", label: "Народження Романа", note: "Новоград-Волинський" },
+      { year: 2004, month: 6, day: 20, when: "20.06.2004", label: "Смерть Володимира", note: "Новоград-Волинський" },
+      { year: 2005, month: 5, day: 8, when: "08.05.2005", label: "Смерть Дмитра", note: "Новоград-Волинський" },
+      { year: 2007, month: 1, day: 6, when: "06.01.2007", label: "Смерть Павла", note: "Новоград-Волинський" },
+      { year: 2007, month: 2, day: 11, when: "11.02.2007", label: "Смерть Анни Савчук", note: "Новоград-Волинський" },
+      { year: 2016, month: 1, day: 29, when: "29.01.2016", label: "Смерть Валентини", note: "Новоград-Волинський" },
+      { year: 2025, month: 3, day: 14, when: "14.03.2025", label: "Смерть Евдокії", note: "Новоград-Волинський" }
+    ];
+
+    FAMILY_EVENTS.forEach((ev) => {
+      const y = ev.month ? ev.year + (ev.month - 0.5) / 12 : ev.year;
+      const marker = document.createElement("button");
+      marker.type = "button";
+      marker.className = "time-ruler-event family";
+      marker.style.left = `${(y - TIME_RULER_START) * TIME_RULER_PX_PER_YEAR}px`;
+      marker.setAttribute("aria-label", `${ev.when}: ${ev.label}`);
+      const tip = { when: ev.when, title: ev.label, note: ev.note };
+      marker.addEventListener("mouseenter", () => showEventTip(tip, marker));
+      marker.addEventListener("mouseleave", hideEventTip);
+      marker.addEventListener("focus", () => showEventTip(tip, marker));
+      marker.addEventListener("blur", hideEventTip);
+      marker.addEventListener("click", () => {
+        updateTimeRulerByYear(Math.round(y));
+        showEventTip(tip, marker);
+        setTimeout(() => showEventTip(tip, marker), 750);
+      });
+      timeRulerTrack.appendChild(marker);
+    });
+
+    function updateTimeRulerByYear(year) {
+      const offset = yearToX(year);
+      const centered = Math.max(0, offset - timeRulerViewport.clientWidth / 2);
+      timeRulerTrack.style.transitionDuration = "0.7s";
+      timeRulerTrack.style.transform = `translateX(-${centered}px)`;
+      timeRulerYear.textContent = `≈ ${year}`;
+    }
+
+    function updateTimeRuler(sectionId, instant = false) {
+      const year = CHAPTER_AVERAGE_YEARS[sectionId] ?? CHAPTER_AVERAGE_YEARS.oldest;
+      const offset = (year - TIME_RULER_START) * TIME_RULER_PX_PER_YEAR;
+      const centered = Math.max(0, offset - timeRulerViewport.clientWidth / 2);
+      timeRulerTrack.style.transitionDuration = instant ? "0s" : "0.7s";
+      timeRulerTrack.style.transform = `translateX(-${centered}px)`;
+      timeRulerYear.textContent = `≈ ${year}`;
+      timeRulerViewport.setAttribute("aria-label", `Часова шкала від ${TIME_RULER_START} до ${TIME_RULER_END} року; орієнтовна середина розділу — ${year} рік`);
+    }
+
+    let activeSectionId = "oldest";
+
+    function focusSectionInTree(sectionId, instant = false) {
+      if (!sectionId || !SECTION_TARGETS[sectionId]) return;
+      activeSectionId = sectionId;
+      updateTimeRuler(sectionId, instant);
+
+      document.querySelectorAll(".toc-link").forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${sectionId}`);
+      });
+
+      const targetNames = new Set(SECTION_TARGETS[sectionId]);
+      const personEls = Array.from(treeNodes.querySelectorAll(".tree-person"));
+      const matched = [];
+
+      personEls.forEach((el) => {
+        const pid = el.dataset.personId;
+        const isHit = targetNames.has(pid);
+        el.classList.toggle("is-active", isHit);
+        el.classList.toggle("is-dimmed", !isHit);
+        if (isHit) matched.push(el);
+      });
+
+      if (matched.length === 0) return;
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      matched.forEach((el) => {
+        const x = parseFloat(el.style.left) * treeScale;
+        const y = parseFloat(el.style.top) * treeScale;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      });
+
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2 + 45 * treeScale;
+      const targetLeft = Math.max(0, centerX - treeViewport.clientWidth / 2);
+      const targetTop = Math.max(0, centerY - treeViewport.clientHeight / 2);
+
+      treeViewport.scrollTo({
+        left: targetLeft,
+        top: targetTop,
+        behavior: instant ? "auto" : "smooth"
+      });
+    }
+
+    function renderTree() {
+      const data = treeMode === "compact" ? TREE_DATA_COMPACT : TREE_DATA_FULL;
+      const layout = layoutTree(JSON.parse(JSON.stringify(data)));
+
+      treeStageWrap.style.width = `${layout.width}px`;
+      treeStageWrap.style.height = `${layout.height}px`;
+      treeStageWrap.style.transform = `scale(${treeScale})`;
+
+      treeSvg.setAttribute("width", layout.width);
+      treeSvg.setAttribute("height", layout.height);
+
+      let svgHtml = "";
+      layout.edges.forEach((e) => {
+        if (e.type === "marriage") {
+          svgHtml += `<line x1="${e.x1}" y1="${e.y}" x2="${e.x2}" y2="${e.y}" stroke="#6c5d4e" stroke-width="1.8" />`;
+        } else if (e.type === "marriage2") {
+          svgHtml += `<line x1="${e.x1}" y1="${e.y}" x2="${e.x2}" y2="${e.y}" stroke="#8e7f70" stroke-width="1.5" stroke-dasharray="4 3" />`;
+        } else if (e.type === "stem") {
+          svgHtml += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="#6c5d4e" stroke-width="1.6" />`;
+        } else if (e.type === "rail") {
+          svgHtml += `<line x1="${e.x1}" y1="${e.y}" x2="${e.x2}" y2="${e.y}" stroke="#6c5d4e" stroke-width="1.6" />`;
+        } else if (e.type === "drop") {
+          svgHtml += `<line x1="${e.x}" y1="${e.y1}" x2="${e.x}" y2="${e.y2}" stroke="#6c5d4e" stroke-width="1.6" />`;
+        }
+      });
+      treeSvg.innerHTML = svgHtml;
+
+      treeNodes.innerHTML = "";
+      layout.people.forEach((p) => {
+        const el = document.createElement("div");
+        el.className = `tree-person role-${p.role || "other"}${p.doc ? " has-doc" : ""}`;
+        el.dataset.name = p.name;
+        el.dataset.personId = p.id || p.name;
+        el.style.left = `${p.x}px`;
+        el.style.top = `${p.y}px`;
+        if (p.doc) {
+          el.title = `Відкрити документ: ${p.name}`;
+          el.addEventListener("click", () => openDoc(p.doc, 0));
+        }
+
+        const badge = p.doc ? `<span class="tree-doc-badge">📜</span>` : "";
+        el.innerHTML = `
+          <div class="tree-avatar">${p.initials}${badge}</div>
+          <div class="tree-name">${p.name}</div>
+          <div class="tree-sub">${p.sub || ""}</div>
+        `;
+        treeNodes.appendChild(el);
+      });
+
+      focusSectionInTree(activeSectionId, true);
+    }
+
+    treeModeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        treeModeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        treeMode = btn.dataset.treeMode;
+        treeScale = treeMode === "full" ? 0.85 : 1;
+        treeZoomReset.textContent = `${Math.round(treeScale * 100)}%`;
+        renderTree();
+      });
+    });
+
+    treeZoomIn.addEventListener("click", () => {
+      treeScale = Math.min(1.6, +(treeScale + 0.15).toFixed(2));
+      treeZoomReset.textContent = `${Math.round(treeScale * 100)}%`;
+      treeStageWrap.style.transform = `scale(${treeScale})`;
+    });
+
+    treeZoomOut.addEventListener("click", () => {
+      treeScale = Math.max(0.45, +(treeScale - 0.15).toFixed(2));
+      treeZoomReset.textContent = `${Math.round(treeScale * 100)}%`;
+      treeStageWrap.style.transform = `scale(${treeScale})`;
+    });
+
+    treeZoomReset.addEventListener("click", () => {
+      treeScale = 1;
+      treeZoomReset.textContent = "100%";
+      treeStageWrap.style.transform = "scale(1)";
+    });
+
+    // Drag to pan tree viewport
+    let treeDragging = false;
+    let treeStartX = 0, treeStartY = 0, treeScrollL = 0, treeScrollT = 0;
+    treeViewport.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".tree-person.has-doc")) return;
+      treeDragging = true;
+      treeViewport.classList.add("dragging");
+      treeStartX = e.pageX - treeViewport.offsetLeft;
+      treeStartY = e.pageY - treeViewport.offsetTop;
+      treeScrollL = treeViewport.scrollLeft;
+      treeScrollT = treeViewport.scrollTop;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!treeDragging) return;
+      e.preventDefault();
+      const x = e.pageX - treeViewport.offsetLeft;
+      const y = e.pageY - treeViewport.offsetTop;
+      treeViewport.scrollLeft = treeScrollL - (x - treeStartX);
+      treeViewport.scrollTop = treeScrollT - (y - treeStartY);
+    });
+    window.addEventListener("mouseup", () => {
+      treeDragging = false;
+      treeViewport.classList.remove("dragging");
+    });
+
+    renderTree();
+
+    const chapterEls = Array.from(document.querySelectorAll(".chapters-col .chapter[id]"));
+
+    function updateActiveChapterFromScroll() {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (atBottom && chapterEls.length > 0) {
+        const lastId = chapterEls[chapterEls.length - 1].id;
+        if (lastId !== activeSectionId) focusSectionInTree(lastId);
+        return;
+      }
+
+      const probeY = window.innerHeight * 0.3;
+      let currentId = chapterEls[0]?.id;
+      for (const sec of chapterEls) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          currentId = sec.id;
+        }
+      }
+      if (currentId && currentId !== activeSectionId) {
+        focusSectionInTree(currentId);
+      }
+    }
+
+    let scrollSpyRaf = null;
+    window.addEventListener("scroll", () => {
+      if (scrollSpyRaf) return;
+      scrollSpyRaf = requestAnimationFrame(() => {
+        scrollSpyRaf = null;
+        updateActiveChapterFromScroll();
+      });
+    }, { passive: true });
+
+    document.querySelectorAll(".toc-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const targetId = link.getAttribute("href").slice(1);
+        if (SECTION_TARGETS[targetId]) {
+          focusSectionInTree(targetId);
+        }
+      });
+    });
+
+    // Mouse-tracking: center tree on nearest relative mentioned in text
+    const PERSON_MATCHERS = [
+      { re: /валентин[аиу] савчук/i, target: "Валентина Савчук" },
+      { re: /роман сергійович|роман савчук/i, target: "Роман С." },
+      { re: /серг[еі]й серг[еі](йо|є|е)вич/i, target: "Сергій С." },
+      { re: /серг[еі]й володимирович|сергей владимирович/i, target: "Сергій Вол." },
+      { re: /володимир данилович|владимир данилович/i, target: "Володимир" },
+      { re: /анна савчук/i, target: "Анна Савчук" },
+      { re: /евдоки[яїю].*(савчук|жернов)|жернова/i, target: "Евдокия Савчук" },
+      { re: /анжел[аиу] оржиховск/i, target: "Анжела Оржиховская" },
+      { re: /павел савчук/i, target: "Павел" },
+      { re: /дмитрий савчук/i, target: "Дмитрий (Дан.)" },
+      { re: /виктор савчук/i, target: "Виктор" },
+      { re: /галина степанчук/i, target: "Галина Степанчук" },
+      { re: /дании?л/i, target: "Даниил" },
+      { re: /акилин/i, target: "Акилина" },
+      { re: /феодосия исидоров/i, target: "Феодосия Исидорова" },
+      { re: /феодоси/i, target: "Феодосия (Алекс.)" },
+      { re: /матвийчук/i, target: "Матрона Матвийчук" },
+      { re: /петруков/i, target: "Матрона Петрукова" },
+      { re: /александрой? филипов/i, target: "Александра Филипова" },
+      { re: /александрой? демидов/i, target: "Александра Демидова" },
+      { re: /татьяной?.*бакалов/i, target: "Татьяна Бакалова" },
+      { re: /софией? никифоров|софи/i, target: "София Никифорова" },
+      { re: /анна павловн/i, target: "Анна Павловна" },
+      { re: /марин[аиоу]|марией? кирилов/i, target: "Марина (Мария)" },
+      { re: /феодора алексеев/i, target: "Феодора Алексеева" },
+      { re: /параскевия/i, target: "Параскевия" },
+      { re: /параске/i, target: "Параскева" },
+      { re: /алексе|олекс/i, target: "Алексей" },
+      { re: /васили/i, target: "Василий" },
+      { re: /димитри|дмитри/i, target: "Димитрий" },
+      { re: /домет|диомет|даміан|дементи/i, target: "Дометій (Даміан)" },
+      { re: /константин|кость/i, target: "Кость (Константин)" },
+      { re: /юлиана|улиана/i, target: "Юлиана" },
+      { re: /юлиан/i, target: "Юлиан" },
+      { re: /юри|георги/i, target: "Юрий (Георгий)" },
+      { re: /григори/i, target: "Григорий Савчук" },
+      { re: /агафи/i, target: "Агафия" },
+      { re: /мартин/i, target: "Мартин" },
+      { re: /пилип/i, target: "Пилип" },
+      { re: /исай|иснов/i, target: "Исай" },
+      { re: /фоким/i, target: "Фоким" },
+      { re: /иоанн/i, target: "Иоанн" },
+      { re: /трофим/i, target: "Трофим" },
+      { re: /васса/i, target: "Васса" },
+      { re: /феодор|федор/i, target: "Феодор" },
+      { re: /стефан/i, target: "Стефан (1850)" },
+      { re: /максим/i, target: "Максим" },
+      { re: /михаил/i, target: "Михаил" },
+      { re: /епистини/i, target: "Епистиния" },
+      { re: /пелаге/i, target: "Пелагея" },
+      { re: /матрон/i, target: "Матрона" },
+      { re: /мариана/i, target: "Мариана" },
+      { re: /мари/i, target: "Мария (Юр.)" },
+      { re: /фома/i, target: "Фома" },
+      { re: /андрей/i, target: "Андрей" },
+      { re: /евфросини/i, target: "Евфросиния" },
+      { re: /йосип/i, target: "Йосип" },
+      { re: /иосиф/i, target: "Иосиф" },
+      { re: /осип/i, target: "Осип" },
+      { re: /александр(?!а)/i, target: "Александр" },
+      { re: /адам/i, target: "Адам (Алекс.)" },
+      { re: /анна/i, target: "Анна (Вас.)" },
+      { re: /юстина/i, target: "Юстина" },
+      { re: /антонина/i, target: "Антонина" },
+      { re: /наталия/i, target: "Наталия" }
+    ];
+
+    function resolvePersonName(text, chapterId, el) {
+      const clean = text.trim();
+      const paraText = el.closest("p, li")?.textContent || "";
+
+      if (chapterId === "older") {
+        if (/^агафи/i.test(clean) && paraText.includes("дітьми Мартина")) return "Агафия (Март.)";
+        if (/^мари/i.test(clean)) return "Мария (Григ.)";
+      }
+      if (chapterId === "yuriy") {
+        if (/^феодоси/i.test(clean)) return "Феодосия (Юр.)";
+        if (/^мари/i.test(clean) && !/кирилов|марин/i.test(clean)) return "Мария (Юр.)";
+      }
+      if (chapterId === "konstantin") {
+        if (/^стефан/i.test(clean)) {
+          return /3 місяці|немовлям/i.test(paraText) ? "Стефан (1858)" : "Стефан (1850)";
+        }
+      }
+      if (chapterId === "dometiy") {
+        if (/^адам/i.test(clean)) return "Адам (Вас.)";
+        if (/^анна$/i.test(clean)) return "Анна (Вас.)";
+        if (/^матрон/i.test(clean)) return "Матрона Матвийчук";
+      }
+      if (chapterId === "vasyliy") {
+        if (/^адам/i.test(clean)) return "Адам (Вас.)";
+        if (/^анна$/i.test(clean)) return "Анна (Вас.)";
+        if (/^матрон/i.test(clean)) return "Матрона Петрукова";
+      }
+      if (chapterId === "aleksey") {
+        if (/^феодоси/i.test(clean)) return "Феодосия (Алекс.)";
+        if (/^анна$/i.test(clean)) return "Анна (Алекс.)";
+        if (/^адам/i.test(clean)) return "Адам (Алекс.)";
+        if (/^матрон/i.test(clean)) return "Матрона Матвийчук";
+      }
+      if (chapterId === "daniil") {
+        if (/^дмитри/i.test(clean)) return "Дмитрий (Дан.)";
+        if (/^анна савчук/i.test(clean)) return "Анна Савчук";
+      }
+
+      for (const m of PERSON_MATCHERS) {
+        if (m.re.test(clean)) return m.target;
+      }
+      return null;
+    }
+
+    const chaptersCol = document.querySelector(".chapters-col");
+    chaptersCol.querySelectorAll("strong").forEach((el) => {
+      const sec = el.closest(".chapter[id]");
+      const target = resolvePersonName(el.textContent, sec ? sec.id : "", el);
+      if (target) {
+        el.classList.add("tree-tracked");
+        el.dataset.treeTarget = target;
+      }
+    });
+
+    let lastHoveredTarget = null;
+    let lastTrackedEl = null;
+    let hoverTimer = null;
+
+    function centerTreeOnPerson(personId) {
+      const personEls = Array.from(treeNodes.querySelectorAll(".tree-person"));
+      let foundEl = null;
+      personEls.forEach((el) => {
+        const match = el.dataset.personId === personId;
+        el.classList.toggle("is-hovered", match);
+        if (match && !foundEl) foundEl = el;
+      });
+      if (!foundEl) return;
+
+      const x = parseFloat(foundEl.style.left) * treeScale;
+      const y = parseFloat(foundEl.style.top) * treeScale + 45 * treeScale;
+      treeViewport.scrollTo({
+        left: Math.max(0, x - treeViewport.clientWidth / 2),
+        top: Math.max(0, y - treeViewport.clientHeight / 2),
+        behavior: "smooth"
+      });
+    }
+
+    function clearHoveredPerson() {
+      lastHoveredTarget = null;
+      if (lastTrackedEl) {
+        lastTrackedEl.classList.remove("is-tracking");
+        lastTrackedEl = null;
+      }
+      treeNodes.querySelectorAll(".tree-person.is-hovered").forEach((el) => {
+        el.classList.remove("is-hovered");
+      });
+    }
+
+    chaptersCol.addEventListener("mousemove", (e) => {
+      const direct = e.target.closest("strong.tree-tracked");
+      let chosen = direct;
+
+      if (!chosen) {
+        const block = e.target.closest("p, li");
+        if (!block) return;
+        const candidates = Array.from(block.querySelectorAll("strong.tree-tracked"));
+        if (candidates.length === 0) return;
+
+        let bestDist = Infinity;
+        candidates.forEach((c) => {
+          const r = c.getBoundingClientRect();
+          const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+          const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+          const dist = Math.hypot(dx, dy);
+          if (dist < bestDist) {
+            bestDist = dist;
+            chosen = c;
+          }
+        });
+      }
+
+      if (!chosen) return;
+      const targetName = chosen.dataset.treeTarget;
+      const existsInTree = treeNodes.querySelector(`.tree-person[data-person-id="${CSS.escape(targetName)}"]`);
+      if (!existsInTree) return;
+
+      if (lastTrackedEl && lastTrackedEl !== chosen) {
+        lastTrackedEl.classList.remove("is-tracking");
+      }
+      chosen.classList.add("is-tracking");
+      lastTrackedEl = chosen;
+
+      if (targetName === lastHoveredTarget) return;
+      lastHoveredTarget = targetName;
+
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => {
+        centerTreeOnPerson(targetName);
+      }, 65);
+    });
+
+    chaptersCol.addEventListener("mouseleave", () => {
+      clearTimeout(hoverTimer);
+      clearHoveredPerson();
+      focusSectionInTree(activeSectionId);
+    });
+  </script>
+</body>
+</html>
